@@ -733,12 +733,30 @@
     </style>
 
     <style>
-      /* Halaman pendaftaran dibuat langsung fokus ke formulir. Splash page tetap terpisah. */
-      body > .header, body > .mobile-menu, body > .mobile-menu-overlay { display:none !important; }
-      .main-container > section:not(#informasi-registrasi) { display:none !important; }
-      .main-container { padding-top: 24px !important; }
-      #informasi-registrasi { margin-top: 0 !important; }
-      #registration-form[style*="display: block"] { display:block !important; }
+      .advent-visual{position:relative;max-width:900px;margin:28px auto 30px;border-radius:22px;overflow:hidden;box-shadow:0 14px 38px rgba(55,25,45,.22);background:#281329}
+      .advent-visual img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover}
+      .advent-caption{position:absolute;left:0;bottom:0;width:100%;padding:24px 22px 20px;text-align:left;color:#fff;background:linear-gradient(90deg,rgba(35,15,34,.92),rgba(35,15,34,.55),rgba(35,15,34,.08))}
+      .advent-caption span{display:block;color:#f1d6a7;font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:7px}
+      .advent-caption strong{display:block;font-family:Georgia,serif;font-size:clamp(19px,3vw,29px);line-height:1.25;max-width:560px;text-shadow:0 2px 8px #241323}
+      .advent-caption small{display:block;margin-top:8px;font-size:13px;color:#f7e9d6}
+      .registration-closed-card{max-width:780px;margin:28px auto 0;padding:30px 26px;border:1px solid #dfc49f;border-radius:20px;background:linear-gradient(145deg,#fffdf9,#f8efe4);box-shadow:0 10px 28px rgba(101,67,33,.12);text-align:center}
+      .closed-icon{font-size:34px;color:#8b5a2b;margin-bottom:8px}
+      .closed-eyebrow{font-size:12px;font-weight:900;letter-spacing:2px;color:#9a3030;margin-bottom:9px}
+      .registration-closed-card h3{font-family:Georgia,serif;color:#654321;font-size:clamp(23px,3vw,30px);margin-bottom:10px}
+      .closed-lead{color:#8b1e1e;font-weight:800;font-size:17px;margin-bottom:20px}
+      .closed-message{text-align:left;color:#555;font-size:15px;line-height:1.8;max-width:680px;margin:0 auto}
+      .closed-message p{margin:0 0 12px}
+      .status-check-wrap{max-width:680px;margin:22px auto;padding:20px 18px;border:1px solid #dfc49f;border-radius:15px;background:#fff;text-align:center}
+      .status-check-wrap p{margin:0 0 14px;color:#555;line-height:1.7;font-size:15px}
+      .status-check-button{display:inline-block;padding:13px 24px;border-radius:999px;background:#76512f;color:#fff!important;text-decoration:none;font-weight:700;box-shadow:0 5px 14px rgba(101,67,33,.18);transition:background .2s}
+      .status-check-button:hover{background:#56391f}
+      .status-warning{margin-top:14px!important;color:#8a3b2f!important;font-weight:700}
+      .year-end-blessing{margin:22px auto 0;padding:22px 20px;border-radius:15px;background:linear-gradient(135deg,#f2e6d8,#fffaf3);border:1px solid #dfc49f;color:#654321;max-width:680px}
+      .blessing-cross{font-size:25px;color:#8b5a2b}
+      .year-end-blessing h4{font-family:Georgia,serif;font-size:clamp(19px,2.5vw,24px);line-height:1.35;margin:8px 0 12px;color:#654321}
+      .year-end-blessing p{font-size:15px;line-height:1.75;margin:8px 0}
+      .blessing-signoff{font-weight:800;color:#8b5a2b}
+      @media(max-width:640px){.advent-visual{margin:20px auto;border-radius:15px}.advent-caption{padding:14px 14px 12px}.advent-caption span{font-size:10px}.advent-caption small{font-size:11px}.registration-closed-card{padding:24px 17px}.closed-message{text-align:left;font-size:14px}}
     </style>
 
 </head>
@@ -825,53 +843,39 @@
                     </div>
                 </div>
 
-                <div style="margin:28px auto 0; padding:24px 20px; max-width:700px; border:2px solid #d4a574; border-radius:18px; background:linear-gradient(135deg,rgba(139,90,43,.07),rgba(212,165,116,.16));">
-                    <h3 style="color:#654321; font-size:24px; margin-bottom:10px;">PENDAFTARAN ONLINE</h3>
-                    <p style="color:#8B1E1E; font-weight:800; font-size:clamp(17px,2.4vw,21px); margin-bottom:14px;">
-                        Dibuka Senin, 7 Desember 2026 pukul 08.00 WIB
-                    </p>
-                    <p id="registration-status" role="status" aria-live="polite" style="margin:0 auto 16px; color:#654321; font-weight:600;">
-                        Memeriksa status pendaftaran...
-                    </p>
-
-                    <form id="registration-form" style="display:none;" action="https://script.google.com/macros/s/AKfycbzAAcRO2GcWTNhwuEO5ENE0t_iE9SPTHbaqdVoAcvaVlZMwRM0R64wE1sXelfWnkyO9/exec"
-                          method="POST" target="registration-result-frame">
-                        <div class="form-grid" style="text-align:left;">
-                            <div class="form-group">
-                                <label for="nama_panggilan">Nama Panggilan</label>
-                                <input id="nama_panggilan" name="nama_panggilan" type="text" autocomplete="given-name" required placeholder="Nama panggilan">
-                            </div>
-                            <div class="form-group">
-                                <label for="nama_lengkap">Nama Lengkap</label>
-                                <input id="nama_lengkap" name="nama_lengkap" type="text" autocomplete="name" required placeholder="Nama lengkap sesuai identitas">
-                            </div>
-                            <div class="form-group">
-                                <label for="tanggal_lahir">Tanggal Lahir <span class="optional">(tidak wajib)</span></label>
-                                <input id="tanggal_lahir" name="tanggal_lahir" type="date">
-                            </div>
-                            <div class="form-group">
-                                <label for="nomor_hp">Nomor HP / WhatsApp</label>
-                                <input id="nomor_hp" name="nomor_hp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Contoh: 081234567890">
-                            </div>
-                            <div class="form-group">
-                                <label for="asal_paroki">Asal Paroki / Gereja</label>
-                                <input id="asal_paroki" name="asal_paroki" type="text" required placeholder="Asal paroki atau gereja">
-                            </div>
-                            <input type="hidden" id="request_id" name="request_id">
-                            <button class="submit-btn" id="registration-submit" type="submit">DAFTAR SEKARANG</button>
-                            <p id="registration-result" class="message" role="status" aria-live="polite"></p>
-                        </div>
-                    </form>
-                    <iframe name="registration-result-frame" id="registration-result-frame" title="Hasil pendaftaran" style="display:none;"></iframe>
-                    <p style="font-size:13px; color:#765b42; line-height:1.6; margin-top:16px;">
-                        Mohon periksa kembali data sebelum mengirim pendaftaran. Satu nama hanya dapat memperoleh satu registrasi.
-                    </p>
-                    <p style="margin-top:18px;">
-                        <a href="https://script.google.com/macros/s/AKfycbzAAcRO2GcWTNhwuEO5ENE0t_iE9SPTHbaqdVoAcvaVlZMwRM0R64wE1sXelfWnkyO9/exec?umat=1"
-                           target="_blank" rel="noopener noreferrer" style="color:#654321; font-weight:700;">
-                            Sudah mendaftar? Cek Registrasi Anda
-                        </a>
-                    </p>
+                <div class="advent-visual">
+                    <img src="./assets/advent-church.jpg" alt="Suasana gereja Katolik dalam masa Adven, dengan lingkaran Adven, lilin ungu dan merah muda, salib, serta kandang Natal" loading="lazy">
+                    <div class="advent-caption">
+                        <span>✝ MASA ADVEN ✝</span>
+                        <strong>Mempersiapkan Hati, Menyambut Sang Juru Selamat</strong>
+                        <small>Dalam doa, pengharapan, dan kasih Kristus</small>
+                    </div>
+                </div>
+                <div class="registration-closed-card" role="status" aria-live="polite">
+                    <div class="closed-icon" aria-hidden="true">✝</div>
+                    <p class="closed-eyebrow">PENDAFTARAN TELAH DITUTUP</p>
+                    <h3>Terima Kasih atas Antusiasme Anda</h3>
+                    <p class="closed-lead">Pendaftaran Misa Syukur Akhir Tahun telah kami tutup.</p>
+                    <div class="closed-message">
+                        <p>Shalom, Bapak/Ibu dan Saudara/i terkasih.</p>
+                        <p>Terima kasih atas antusiasme dan respons luar biasa dalam pendaftaran PD St. Anna Menteng. Kami sungguh bersyukur atas begitu besarnya kerinduan umat untuk hadir dan bersekutu bersama.</p>
+                        <p>Kami juga memohon maaf atas kendala yang terjadi selama proses pendaftaran. Lonjakan trafik yang sangat tinggi dalam waktu bersamaan menyebabkan server mengalami gangguan, sehingga sebagian umat mengalami kesulitan mengakses maupun menyelesaikan proses registrasi.</p>
+                        <p>Kami memahami ketidaknyamanan yang terjadi dan mohon pengertian atas situasi ini. Panitia telah berupaya menangani kendala tersebut sebaik mungkin.</p>
+                        <p>Terima kasih atas kesabaran, pengertian, dan dukungan Bapak/Ibu semua.</p>
+                    </div>
+                    <div class="status-check-wrap">
+                        <p>Sudah mendaftar untuk PD tanggal 10 Desember? Silakan periksa kembali status dan nomor registrasi Anda melalui tombol berikut.</p>
+                        <a class="status-check-button" href="https://script.google.com/macros/s/AKfycbzAAcRO2GcWTNhwuEO5ENE0t_iE9SPTHbaqdVoAcvaVlZMwRM0R64wE1sXelfWnkyO9/exec?umat=1" target="_blank" rel="noopener noreferrer">🔎 Cek Status Pendaftaran</a>
+                        <p class="status-warning">Mohon perhatian: Umat yang tidak memiliki nomor registrasi, mohon tidak memaksakan diri untuk datang. Demi ketertiban dan kenyamanan bersama, kehadiran hanya bagi umat yang telah memiliki nomor registrasi.</p>
+                        <p>Terima kasih atas pengertian dan kerja samanya. Sampai jumpa tahun depan. Tuhan memberkati. 🙏</p>
+                    </div>
+                    <div class="year-end-blessing">
+                        <span class="blessing-cross">✟</span>
+                        <h4>Mari Kita Tutup Pertemuan Tahun Ini dengan Manis</h4>
+                        <p>Kiranya segala sukacita, perjuangan, dan pengalaman sepanjang tahun ini menjadi ungkapan syukur di hadapan Tuhan.</p>
+                        <p><strong>Sampai bertemu tahun depan, dengan berkat yang baru, harapan yang baru, dan semangat kasih yang selalu diperbarui dalam Kristus.</strong></p>
+                        <p class="blessing-signoff">Tuhan memberkati kita semua. ✨</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1235,189 +1239,36 @@
     </footer>
 
     <script>
+        // Halaman ini adalah halaman penutupan permanen.
+        // Tidak ada formulir, polling status, maupun koneksi ke Google Form / Apps Script.
+
         // =====================================================
-        // REGISTRASI MISA SYUKUR AKHIR TAHUN 2026
-        // Form POST ke Apps Script melalui iframe tersembunyi.
+        // MOBILE MENU
         // =====================================================
-        (function () {
-            const scriptUrl = 'https://script.google.com/macros/s/AKfycbzAAcRO2GcWTNhwuEO5ENE0t_iE9SPTHbaqdVoAcvaVlZMwRM0R64wE1sXelfWnkyO9/exec';
-            const form = document.getElementById('registration-form');
-            const statusEl = document.getElementById('registration-status');
-            const resultEl = document.getElementById('registration-result');
-            const submitBtn = document.getElementById('registration-submit');
-            const frame = document.getElementById('registration-result-frame');
-            const callbackName = '__pdRegistrationStatusCallback';
-            if (!form) return;
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
 
-            function showResult(message, kind) {
-                resultEl.textContent = message;
-                resultEl.className = 'message ' + (kind || 'error');
-                resultEl.style.display = 'block';
-            }
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            mobileMenuOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
 
-            function makeRequestId() {
-                return 'PDSTA-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
-            }
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            mobileMenuOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
 
-            function updateStatus(data) {
-                if (!data || !data.success) {
-                    statusEl.textContent = 'Status pendaftaran belum dapat diperiksa. Silakan muat ulang halaman beberapa saat lagi.';
-                    form.querySelectorAll('input,button').forEach(el => el.disabled = true);
-                    return;
-                }
-                const count = Number(data.totalRows || 0);
-                const quota = Number(data.maxQuota || 430);
-                if (data.isOpen) {
-                    statusEl.textContent = 'Pendaftaran dibuka. ' + count + ' dari ' + quota + ' kuota telah terisi. Sisa ' + Math.max(0, quota-count) + ' tempat.';
-                    return;
-                }
-                form.querySelectorAll('input,button').forEach(el => el.disabled = true);
-                if (data.statusCode === 'NOT_OPEN_YET') {
-                    statusEl.textContent = 'Pendaftaran belum dibuka. Pendaftaran dimulai Senin, 7 Desember 2026 pukul 08.00 WIB.';
-                } else if (data.statusCode === 'QUOTA_FULL') {
-                    statusEl.textContent = 'Mohon maaf, kuota 450 peserta telah terpenuhi. Pendaftaran ditutup.';
-                } else {
-                    statusEl.textContent = 'Pendaftaran saat ini ditutup oleh panitia.';
-                }
-            }
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
+        if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMobileMenu);
+        if (mobileMenuOverlay) mobileMenuOverlay.addEventListener('click', closeMobileMenu);
 
-            // Form disembunyikan sampai jadwal pembukaan tiba (WIB).
-            // Setelah waktunya tiba, backend tetap menjadi penentu final status dan kuota.
-            form.style.display = 'none';
-
-            function getJakartaNowParts() {
-                const parts = new Intl.DateTimeFormat('en-CA', {
-                    timeZone: 'Asia/Jakarta',
-                    year: 'numeric', month: '2-digit', day: '2-digit',
-                    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-                }).formatToParts(new Date());
-                const values = {};
-                parts.forEach(part => { if (part.type !== 'literal') values[part.type] = part.value; });
-                return values;
-            }
-
-            function isOpeningTimeReached() {
-                const t = getJakartaNowParts();
-                const current = Number(t.year + t.month + t.day + t.hour + t.minute);
-                const opening = 202612070758;
-                return current >= opening;
-            }
-
-            function checkBackendStatus() {
-                statusEl.textContent = 'Memeriksa status pendaftaran dan sisa kuota...';
-                window[callbackName] = function (data) {
-                    if (!data || !data.success) {
-                        form.style.display = 'none';
-                        statusEl.textContent = 'Status pendaftaran belum dapat diperiksa. Silakan muat ulang halaman.';
-                        return;
-                    }
-
-                    const total = Number(data.totalRows || 0);
-                    const quota = Number(data.maxQuota || 430);
-                    const remaining = Number(data.remaining != null ? data.remaining : Math.max(0, quota-total));
-                    const countText = 'Kuota tersisa ' + remaining + ' peserta.';
-
-                    if (data.isOpen) {
-                        statusEl.textContent = 'Pendaftaran telah dibuka. ' + countText;
-                        form.style.display = 'block';
-                        form.querySelectorAll('input, button').forEach(el => el.disabled = false);
-                        return;
-                    }
-
-                    form.style.display = 'none';
-                    if (data.statusCode === 'QUOTA_FULL') {
-                        statusEl.textContent = 'Mohon maaf, kuota telah terpenuhi. Pendaftaran ditutup.';
-                    } else if (data.statusCode === 'NOT_OPEN_YET') {
-                        statusEl.textContent = 'Pendaftaran belum dibuka. Pendaftaran dimulai Senin, 7 Desember 2026 pukul 08.00 WIB.';
-                    } else {
-                        statusEl.textContent = 'Pendaftaran saat ini ditutup oleh panitia.';
-                    }
-                };
-
-                const statusScript = document.createElement('script');
-                statusScript.src = scriptUrl + '?action=getTotalRows&callback=' + callbackName + '&_=' + Date.now();
-                statusScript.onerror = function () {
-                    form.style.display = 'none';
-                    statusEl.textContent = 'Status pendaftaran belum dapat diperiksa. Silakan muat ulang halaman.';
-                };
-                document.head.appendChild(statusScript);
-            }
-
-            // Periksa backend saat halaman dibuka dan ulangi berkala agar status/kuota selalu baru.
-            function refreshRegistrationStatus() {
-                if (isOpeningTimeReached()) checkBackendStatus();
-                else {
-                    form.style.display = 'none';
-                    statusEl.textContent = 'Pendaftaran belum dibuka. Pendaftaran dimulai Senin, 7 Desember 2026 pukul 08.00 WIB.';
-                }
-            }
-            refreshRegistrationStatus();
-            window.setInterval(refreshRegistrationStatus, 30000);
-
-            form.addEventListener('submit', function () {
-                document.getElementById('request_id').value = makeRequestId();
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'MENGIRIM PENDAFTARAN...';
-                resultEl.style.display = 'none';
-            });
-
-            window.addEventListener('message', function (event) {
-                if (!event.data || event.data.type !== 'PD_REGISTRATION_RESULT') return;
-                if (event.source !== frame.contentWindow) return;
-                let result;
-                try {
-                    result = typeof event.data.payload === 'string' ? JSON.parse(event.data.payload) : event.data.payload;
-                } catch (err) {
-                    showResult('Respons server tidak dapat dibaca. Jangan mengirim ulang dulu. Silakan cek registrasi Anda.', 'error');
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'DAFTAR SEKARANG';
-                    return;
-                }
-                const isDuplicate = result && result.code === 'DUPLICATE_NAME';
-                const isRegistered = result && result.success === true;
-                if (isRegistered || isDuplicate) {
-                    const formData = new FormData(form);
-                    const participant = {
-                        nama_panggilan: String((isDuplicate ? result.nama_panggilan : formData.get('nama_panggilan')) || '').trim(),
-                        nama_lengkap: String((result.nama_lengkap || formData.get('nama_lengkap')) || '').trim(),
-                        tanggal_lahir: String((result.tanggal_lahir || formData.get('tanggal_lahir')) || '').trim(),
-                        nomor_hp: String((result.nomor_hp || formData.get('nomor_hp')) || '').trim(),
-                        asal_paroki: String((result.asal_paroki || formData.get('asal_paroki')) || '').trim(),
-                        nomor_registrasi: String(result.nomor_registrasi || '').trim(),
-                        is_duplicate: isDuplicate
-                    };
-                    if (!participant.nomor_registrasi) {
-                        showResult('Server sudah menerima permintaan, tetapi nomor registrasi belum terbaca. Jangan mendaftar ulang dulu. Gunakan menu Cek Registrasi.', 'error');
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = 'CEK STATUS REGISTRASI';
-                        return;
-                    }
-                    try {
-                        sessionStorage.setItem('userData', JSON.stringify(participant));
-                        sessionStorage.setItem('nomor_registrasi', participant.nomor_registrasi);
-                    } catch (storageError) {
-                        showResult((isDuplicate ? 'Nama sudah terdaftar' : 'Pendaftaran berhasil') + ' dengan nomor ' + participant.nomor_registrasi + '. Simpan nomor ini; browser tidak dapat menyimpan halaman konfirmasi.', 'success');
-                        submitBtn.disabled = true;
-                        submitBtn.textContent = 'NOMOR REGISTRASI DITEMUKAN';
-                        return;
-                    }
-                    showResult((isDuplicate ? 'Nama sudah terdaftar. Nomor registrasi lama Anda: ' : 'Pendaftaran berhasil! Nomor registrasi Anda: ') + participant.nomor_registrasi + '. Mengarahkan ke halaman konfirmasi...', 'success');
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = 'NOMOR REGISTRASI DITEMUKAN';
-                    statusEl.textContent = isDuplicate ? 'Data Anda sudah terdaftar sebelumnya.' : 'Pendaftaran Anda telah tercatat. Terima kasih.';
-                    setTimeout(() => { window.location.href = 'success.html'; }, 700);
-                } else {
-                    showResult((result && result.message) || 'Pendaftaran belum berhasil. Silakan periksa data Anda.', 'error');
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'DAFTAR SEKARANG';
-                    const refresh = document.createElement('script');
-                    refresh.src = scriptUrl + '?action=getTotalRows&callback=' + callbackName + '&_=' + Date.now();
-                    document.head.appendChild(refresh);
-                }
-            });
-        })();
-
-
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => setTimeout(closeMobileMenu, 300));
+        });
     </script>
 </body>
 </html>
