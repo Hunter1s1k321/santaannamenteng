@@ -1,1426 +1,902 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PD St. Anna Menteng | Beranda</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-            background: #1a1a1a;
-            color: #333;
-            overflow-x: hidden;
-        }
-
-        /* Parallax Background */
-        .parallax-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-image: url('./assets/splashscreen.JPG');
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
-            z-index: -1;
-        }
-
-        .parallax-bg::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(
-                135deg,
-                rgba(101, 67, 33, 0.7) 0%,
-                rgba(139, 90, 43, 0.7) 50%,
-                rgba(101, 67, 33, 0.7) 100%
-            );
-        }
-
-        /* Modern Header */
-        .header {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 248, 248, 0.95) 100%);
-            backdrop-filter: blur(20px);
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            padding: 12px 0;
-            animation: slideDown 0.8s ease-out;
-            border-bottom: 2px solid rgba(139, 90, 43, 0.1);
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-100%);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 30px;
-        }
-
-        .header-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .header-logo {
-            width: 45px;
-            height: 45px;
-            object-fit: cover;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        .header-cross {
-            font-size: 24px;
-            color: #8B5A2B;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        .header-text {
-            text-align: left;
-        }
-
-        .header h1 {
-            font-size: 20px;
-            color: #654321;
-            font-weight: 700;
-            margin: 0;
-            letter-spacing: -0.3px;
-            line-height: 1.2;
-        }
-
-        .header .subtitle {
-            font-size: 12px;
-            color: #8B5A2B;
-            font-weight: 500;
-            margin-top: 2px;
-        }
-
-        .header-nav {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .nav-link {
-            padding: 8px 20px;
-            font-size: 14px;
-            font-weight: 600;
-            color: #654321;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .nav-link::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%);
-            transition: left 0.3s ease;
-            z-index: -1;
-        }
-
-        .nav-link:hover {
-            color: white;
-        }
-
-        .nav-link:hover::before {
-            left: 0;
-        }
-
-        .nav-link.contact-btn {
-            background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%);
-            color: white;
-            box-shadow: 0 4px 12px rgba(139, 90, 43, 0.3);
-        }
-
-        .nav-link.contact-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(139, 90, 43, 0.4);
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%);
-            border: none;
-            color: white;
-            font-size: 28px;
-            width: 45px;
-            height: 45px;
-            border-radius: 12px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(139, 90, 43, 0.3);
-            transition: all 0.3s ease;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .mobile-menu-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 20px rgba(139, 90, 43, 0.5);
-        }
-
-        .mobile-menu-btn:active {
-            transform: scale(0.95);
-        }
-
-        .mobile-menu {
-            position: fixed;
-            top: 0;
-            right: -100%;
-            width: 100%;
-            max-width: 350px;
-            height: 100vh;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(248, 243, 235, 0.98));
-            backdrop-filter: blur(30px);
-            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
-            z-index: 1000;
-            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .mobile-menu.active {
-            right: 0;
-        }
-
-        .mobile-menu-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 40px;
-            padding-bottom: 20px;
-            border-bottom: 2px solid rgba(212, 165, 116, 0.3);
-        }
-
-        .mobile-menu-logo {
-            font-size: 24px;
-            color: #654321;
-            font-weight: 700;
-        }
-
-        .mobile-menu-close {
-            background: none;
-            border: none;
-            font-size: 32px;
-            color: #654321;
-            cursor: pointer;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-        }
-
-        .mobile-menu-close:hover {
-            background: rgba(139, 90, 43, 0.1);
-            transform: rotate(90deg);
-        }
-
-        .mobile-nav-links {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .mobile-nav-link {
-            padding: 18px 20px;
-            font-size: 18px;
-            font-weight: 600;
-            color: #654321;
-            text-decoration: none;
-            border-radius: 12px;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: rgba(255, 255, 255, 0.5);
-            border: 2px solid transparent;
-        }
-
-        .mobile-nav-link:hover {
-            background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%);
-            color: white;
-            transform: translateX(10px);
-            border-color: rgba(212, 165, 116, 0.5);
-        }
-
-        .mobile-nav-link.active {
-            background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%);
-            color: white;
-            border-color: #d4a574;
-        }
-
-        .mobile-menu-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(5px);
-            z-index: 999;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.4s ease;
-        }
-
-        .mobile-menu-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        /* Main Container */
-        .main-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        /* Modern Section Styling */
-        section {
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(20px);
-            border-radius: 24px;
-            padding: 60px;
-            margin-bottom: 40px;
-            box-shadow: 0 10px 60px rgba(0, 0, 0, 0.15);
-            animation: fadeInUp 0.8s ease-out both;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        section:nth-child(1) { animation-delay: 0.1s; }
-        section:nth-child(2) { animation-delay: 0.2s; }
-        section:nth-child(3) { animation-delay: 0.3s; }
-
-        .section-title {
-            font-size: 32px;
-            color: #654321;
-            font-weight: 700;
-            margin-bottom: 40px;
-            text-align: center;
-            position: relative;
-            padding-bottom: 20px;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background: linear-gradient(90deg, #8B5A2B, #d4a574, #8B5A2B);
-            border-radius: 2px;
-        }
-
-        /* Modern Form */
-        .form-grid {
-            display: grid;
-            gap: 24px;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .form-group {
-            position: relative;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            color: #654321;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .form-group label .optional {
-            color: #999;
-            text-transform: none;
-            font-size: 12px;
-            font-weight: ;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 16px 20px;
-            font-size: 16px;
-            border: 2px solid #e0e0e0;
-            border-radius: 12px;
-            background: #fff;
-            color: #333;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            font-family: inherit;
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: #8B5A2B;
-            box-shadow: 0 0 0 4px rgba(139, 90, 43, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .form-group input::placeholder {
-            color: #aaa;
-        }
-
-        /* Modern Button */
-        .submit-btn {
-            width: 100%;
-            padding: 18px 32px;
-            font-size: 16px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #fff;
-            background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%);
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 15px rgba(139, 90, 43, 0.3);
-            margin-top: 12px;
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(139, 90, 43, 0.4);
-        }
-
-        .submit-btn:active {
-            transform: translateY(-1px);
-        }
-
-        .submit-btn:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
-
-        /* Loading */
-        .loading {
-            display: none;
-            text-align: center;
-            margin-top: 16px;
-            color: #8B5A2B;
-            font-weight: 600;
-        }
-
-        .loading.show {
-            display: block;
-        }
-
-        .loading-spinner {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(139, 90, 43, 0.3);
-            border-top-color: #8B5A2B;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            margin-right: 8px;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* Message */
-        .message {
-            margin-top: 20px;
-            padding: 16px 20px;
-            border-radius: 12px;
-            text-align: center;
-            font-weight: 600;
-            display: none;
-        }
-
-        .message.success {
-            background: #d4edda;
-            color: #155724;
-            border: 2px solid #28a745;
-            display: block;
-        }
-
-        .message.error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 2px solid #f5c6cb;
-            display: block;
-        }
-
-        /* About Section */
-        .about-content {
-            display: grid;
-            grid-template-columns: 500px 1fr;
-            gap: 50px;
-            align-items: center;
-        }
-
-        .about-image {
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-        }
-
-        .about-image img {
-            width: 100%;
-            display: block;
-            transition: transform 0.5s ease;
-        }
-
-        .about-image:hover img {
-            transform: scale(1.05);
-        }
-
-        .about-text h2 {
-            font-size: 28px;
-            color: #654321;
-            font-weight: 700;
-            margin-bottom: 24px;
-        }
-
-        .about-text p {
-            font-size: 16px;
-            line-height: 1.8;
-            color: #555;
-            margin-bottom: 16px;
-            text-align: justify;
-        }
-
-        .about-text strong {
-            color: #8B5A2B;
-        }
-
-        /* YouTube Section */
-        .youtube-intro {
-            text-align: center;
-            color: #555;
-            font-size: 16px;
-            margin-bottom: 40px;
-            line-height: 1.6;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 32px;
-        }
-
-        .video-card {
-            background: #fff;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 2px solid transparent;
-        }
-
-        .video-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 40px rgba(139, 90, 43, 0.25);
-            border-color: #d4a574;
-        }
-
-        .video-thumbnail {
-            position: relative;
-            padding-bottom: 56.25%;
-            background: #000;
-        }
-
-        .video-thumbnail iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .video-info {
-            padding: 24px;
-        }
-
-        .video-info h3 {
-            font-size: 18px;
-            font-weight: 700;
-            color: #654321;
-            margin-bottom: 12px;
-            line-height: 1.4;
-        }
-
-        .video-info p {
-            font-size: 14px;
-            color: #666;
-            line-height: 1.6;
-        }
-
-        .channel-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 40px;
-            padding: 16px 32px;
-            background: #FF0000;
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
-        }
-
-        .channel-link:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.5);
-            background: #cc0000;
-        }
-
-        .youtube-cta {
-            text-align: center;
-            margin-top: 40px;
-        }
-
-        /* Footer */
-        .footer {
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(20px);
-            padding: 40px 20px;
-            text-align: center;
-            color: #654321;
-            margin-top: 40px;
-        }
-
-        .footer-cross {
-            font-size: 32px;
-            color: #8B5A2B;
-            margin-bottom: 12px;
-        }
-
-        .footer p {
-            font-size: 14px;
-            margin: 8px 0;
-        }
-
-        /* Responsive */
-        @media (max-width: 968px) {
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            .about-image {
-                max-width: 100%;
-                margin: 0 auto;
-            }
-
-            section {
-                padding: 40px 25px;
-                border-radius: 20px;
-            }
-
-            .video-grid {
-                grid-template-columns: 1fr;
-                gap: 25px;
-            }
-
-            .header-nav {
-                display: none;
-            }
-
-            .mobile-menu-btn {
-                display: flex;
-            }
-
-            .header h1 {
-                font-size: 16px;
-            }
-
-            .header .subtitle {
-                font-size: 10px;
-            }
-
-            .header-logo {
-                width: 40px;
-                height: 40px;
-            }
-
-            .main-container {
-                padding: 30px 15px;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .section-title {
-                font-size: 22px;
-            }
-
-            section {
-                padding: 30px 20px;
-                border-radius: 16px;
-            }
-
-            .form-group label {
-                font-size: 14px;
-            }
-
-            .form-group input,
-            .form-group select {
-                font-size: 15px;
-                padding: 12px 16px;
-            }
-
-            .submit-btn {
-                padding: 14px 30px;
-                font-size: 16px;
-            }
-
-            .youtube-intro {
-                font-size: 15px;
-            }
-        }
-    </style>
-
-    <style>
-      /* Halaman pendaftaran dibuat langsung fokus ke formulir. Splash page tetap terpisah. */
-      body > .header, body > .mobile-menu, body > .mobile-menu-overlay { display:none !important; }
-      .main-container > section:not(#informasi-registrasi) { display:none !important; }
-      .main-container { padding-top: 24px !important; }
-      #informasi-registrasi { margin-top: 0 !important; }
-      #registration-form[style*="display: block"] { display:block !important; }
-    </style>
-
-</head>
-<body>
-    <!-- Parallax Background -->
-    <div class="parallax-bg"></div>
-
-    <!-- Header -->
-    <header class="header">
-        <div class="header-content">
-            <div class="header-brand">
-                <img src="./assets/logobackground.jpeg" alt="Logo PD Santa Anna Menteng" class="header-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-                <div class="header-cross" style="display:none">†</div>
-                <div class="header-text">
-                    <h1>PD Santa Anna Menteng</h1>
-                    <p class="subtitle">Bersama dalam Iman, Tumbuh dalam Kasih</p>
-                </div>
-            </div>
-            <nav class="header-nav">
-                <a href="index.html" class="nav-link">Beranda</a>
-                <a href="about.html" class="nav-link">About Us</a>
-                <a href="contact.html" class="nav-link contact-btn">✉ Hubungi Kami</a>
-            </nav>
-            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
-        </div>
-    </header>
-
-    <!-- Mobile Menu -->
-    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
-    <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-menu-header">
-            <div class="mobile-menu-logo">✟ Menu</div>
-            <button class="mobile-menu-close" id="mobileMenuClose">×</button>
-        </div>
-        <nav class="mobile-nav-links">
-            <a href="index.html" class="mobile-nav-link active">
-                <i class="fa-solid fa-house"></i> Beranda
-            </a>
-            <a href="about.html" class="mobile-nav-link">
-                <i class="fa-solid fa-users"></i> About Us
-            </a>
-            <a href="contact.html" class="mobile-nav-link">
-                <i class="fa-solid fa-envelope"></i> Hubungi Kami
-            </a>
-        </nav>
-    </div>
-
-    <div class="main-container">
-        <!-- Informasi dan Registrasi Misa Syukur Akhir Tahun -->
-        <section id="informasi-registrasi" aria-labelledby="registration-title">
-            <div style="text-align:center; max-width:900px; margin:0 auto;">
-                <div style="font-size:42px; color:#8B5A2B; margin-bottom:12px;" aria-hidden="true">✝</div>
-                <p style="color:#8B5A2B; font-weight:700; letter-spacing:1.5px; margin-bottom:12px;">
-                    MARI MENUTUP TAHUN DENGAN HATI YANG PENUH SYUKUR
-                </p>
-                <h2 id="registration-title" class="section-title" style="margin-bottom:24px;">
-                    MISA SYUKUR AKHIR TAHUN
-                </h2>
-                <div style="font-size:clamp(16px,2vw,19px); line-height:1.85; color:#555;">
-                    <p style="margin-bottom:16px;">
-                        Sepanjang tahun ini, Tuhan telah berjalan bersama kita dalam setiap musim kehidupan.
-                        Ada sukacita yang patut disyukuri, pergumulan yang menguatkan, doa yang terjawab,
-                        dan pengalaman yang mengajar kita untuk semakin percaya kepada-Nya.
-                    </p>
-                    <p style="margin-bottom:16px;">
-                        Mari datang bersama dalam Misa Syukur Akhir Tahun. Kita persembahkan seluruh perjalanan
-                        hidup kepada Tuhan, mengucap syukur atas penyertaan-Nya, dan menyerahkan hari-hari
-                        mendatang ke dalam kasih serta tuntunan-Nya.
-                    </p>
-                </div>
-
-                <div style="display:grid; gap:12px; max-width:650px; margin:25px auto; text-align:left; padding:22px; border:1px solid #dfc49f; border-radius:16px; background:#fffaf3;">
-                    <div style="display:flex; gap:12px; align-items:flex-start;">
-                        <span style="font-size:22px">📅</span>
-                        <div><strong>Kamis, 10 Desember 2026</strong><br><span>Pukul 10.30 WIB</span></div>
-                    </div>
-                    <div style="display:flex; gap:12px; align-items:flex-start;">
-                        <span style="font-size:22px">🎙️</span>
-                        <div><strong>Pater Kees Van Dijk, OFM</strong><br><span>Misa Syukur Akhir Tahun</span></div>
-                    </div>
-                    <div style="display:flex; gap:12px; align-items:flex-start;">
-                        <span style="font-size:22px">📍</span>
-                        <div><strong>Gereja St. Ignatius Loyola</strong><br><span>Jl. Latuharhary No. 13, Jakarta Pusat</span></div>
-                    </div>
-                </div>
-
-                <div style="margin:28px auto 0; padding:24px 20px; max-width:700px; border:2px solid #d4a574; border-radius:18px; background:linear-gradient(135deg,rgba(139,90,43,.07),rgba(212,165,116,.16));">
-                    <h3 style="color:#654321; font-size:24px; margin-bottom:10px;">PENDAFTARAN ONLINE</h3>
-                    <p style="color:#8B1E1E; font-weight:800; font-size:clamp(17px,2.4vw,21px); margin-bottom:14px;">
-                        Dibuka Senin, 7 Desember 2026 pukul 08.00 WIB
-                    </p>
-                    <p id="registration-status" role="status" aria-live="polite" style="margin:0 auto 16px; color:#654321; font-weight:600;">
-                        Memeriksa status pendaftaran...
-                    </p>
-
-                    <form id="registration-form" style="display:none;" action="https://script.google.com/macros/s/AKfycbzAAcRO2GcWTNhwuEO5ENE0t_iE9SPTHbaqdVoAcvaVlZMwRM0R64wE1sXelfWnkyO9/exec"
-                          method="POST" target="registration-result-frame">
-                        <div class="form-grid" style="text-align:left;">
-                            <div class="form-group">
-                                <label for="nama_panggilan">Nama Panggilan</label>
-                                <input id="nama_panggilan" name="nama_panggilan" type="text" autocomplete="given-name" required placeholder="Nama panggilan">
-                            </div>
-                            <div class="form-group">
-                                <label for="nama_lengkap">Nama Lengkap</label>
-                                <input id="nama_lengkap" name="nama_lengkap" type="text" autocomplete="name" required placeholder="Nama lengkap sesuai identitas">
-                            </div>
-                            <div class="form-group">
-                                <label for="tanggal_lahir">Tanggal Lahir <span class="optional">(tidak wajib)</span></label>
-                                <input id="tanggal_lahir" name="tanggal_lahir" type="date">
-                            </div>
-                            <div class="form-group">
-                                <label for="nomor_hp">Nomor HP / WhatsApp</label>
-                                <input id="nomor_hp" name="nomor_hp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Contoh: 081234567890">
-                            </div>
-                            <div class="form-group">
-                                <label for="asal_paroki">Asal Paroki / Gereja</label>
-                                <input id="asal_paroki" name="asal_paroki" type="text" required placeholder="Asal paroki atau gereja">
-                            </div>
-                            <input type="hidden" id="request_id" name="request_id">
-                            <button class="submit-btn" id="registration-submit" type="submit">DAFTAR SEKARANG</button>
-                            <p id="registration-result" class="message" role="status" aria-live="polite"></p>
-                        </div>
-                    </form>
-                    <iframe name="registration-result-frame" id="registration-result-frame" title="Hasil pendaftaran" style="display:none;"></iframe>
-                    <p style="font-size:13px; color:#765b42; line-height:1.6; margin-top:16px;">
-                        Mohon periksa kembali data sebelum mengirim pendaftaran. Satu nama hanya dapat memperoleh satu registrasi.
-                    </p>
-                    <p style="margin-top:18px;">
-                        <a href="https://script.google.com/macros/s/AKfycbzAAcRO2GcWTNhwuEO5ENE0t_iE9SPTHbaqdVoAcvaVlZMwRM0R64wE1sXelfWnkyO9/exec?umat=1"
-                           target="_blank" rel="noopener noreferrer" style="color:#654321; font-weight:700;">
-                            Sudah mendaftar? Cek Registrasi Anda
-                        </a>
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Informasi Misa Syukur Akhir Tahun -->
-<section>
-    <h2 class="section-title">
-        ✨ Informasi PD St. Anna Menteng ✨
-    </h2>
-
-    <div class="about-content">
-
-
-<div class="about-image">
-
-    <img src="./assets/Flier.JPG"
-         alt="Informasi PD St. Anna Menteng"
-         onerror="this.src='https://via.placeholder.com/400x500/8B5A2B/f4e4c1?text=PD+Santa+Anna+Menteng'">
-
-    <div class="pd-event-info">
-
-        <h3>✝️ Mari Bersekutu Bersama</h3>
-
-        <div class="pd-event-item">
-            <span>📅</span>
-            <div>
-                <strong>Kamis, 10 Desember 2026</strong>
-                <small>Pukul 10.30 WIB</small>
-            </div>
-        </div>
-
-        <div class="pd-event-item">
-            <span>🎙️</span>
-            <div>
-                <strong>Pater Kees Van Dijk, OFM</strong>
-                <small>Imam selebran Misa Syukur Akhir Tahun</small>
-            </div>
-        </div>
-
-        <div class="pd-event-item">
-            <span>📍</span>
-            <div>
-                <strong>Gereja St. Ignatius Loyola</strong>
-                <small>Jl. Latuharhary No. 13, Jakarta Pusat</small>
-                </div>
-        </div>
-
-        <div class="pd-event-note">
-            Kehadiran Anda adalah bagian dari sukacita
-            dan kebersamaan dalam kasih Tuhan.
-        </div>
-
-    </div>
-</div>
-
-        <div class="about-text">
-
-            <p>
-                Ada saatnya kita perlu berhenti sejenak dari kesibukan,
-                datang kepada Tuhan, menenangkan hati, dan menguatkan
-                kembali iman.
-            </p>
-
-            <p>
-                PD St. Anna Menteng dengan penuh sukacita mengundang Suster,
-                Saudara, Bapak, dan Ibu untuk hadir dalam Misa Syukur Akhir Tahun.
-            </p>
-
-            <p>
-                Mari kita luangkan waktu untuk berdoa, memuji Tuhan,
-                mendengarkan Sabda-Nya, serta saling menguatkan
-                dalam persaudaraan dan kasih Kristus.
-            </p>
-
-            <p>
-                Bersama Pater Kees Van Dijk, OFM, mari kita mengucap syukur
-                atas penyertaan Tuhan dan memohon berkat-Nya untuk
-                perjalanan hidup serta tahun yang akan datang.
-            </p>
-
-
-            <blockquote class="pd-quote">    
-            "Jangan hanya menyisihkan waktu untuk Tuhan
-            ketika kita membutuhkan-Nya. Luangkan waktu
-            untuk bersama-Nya, karena di dalam Dia kita
-            menemukan kekuatan untuk menjalani kehidupan."
-            </blockquote>
-
-            <p>
-                Jangan biarkan kesibukan membuat kita kehilangan
-                kesempatan untuk mendekat kepada Tuhan.
-                Terkadang, satu perjumpaan dalam doa dapat memberikan
-                kekuatan baru, harapan baru, dan jawaban atas
-                pergumulan yang sedang kita hadapi.
-            </p>
-
-            <p>
-                Mari hadir bukan hanya untuk mengikuti sebuah acara,
-                tetapi untuk mengalami kebersamaan, memperbarui iman,
-                dan membiarkan Tuhan bekerja dalam kehidupan kita.
-            </p>
-
-            <p class="pd-registration">
-                Pendaftaran online dibuka Senin, 7 Desember 2026 pukul 08.00 WIB.
-                Kuota tersedia untuk 450 peserta. Pastikan Anda mendaftar pada waktu pembukaan.
-            </p>
-
-            <p>
-                Kami menantikan kehadiran Suster, Saudara, Bapak,
-                dan Ibu. Mari menjadi bagian dari persekutuan
-                yang saling menguatkan dan bertumbuh dalam kasih Tuhan.
-            </p>
-
-            <h3 class="pd-closing">
-                SAMPAI BERJUMPA DALAM PERSEKUTUAN DOA
-            </h3>
-
-            <p class="pd-blessing">
-                <strong>Tuhan memberkati. ✝️</strong>
-            </p>
-
-        </div>
-    </div>
-</section>
-
-<style>
-
-/* ===== PERBAIKAN LAYOUT INFORMASI PD ===== */
-
-.about-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    align-items: start;
+// =====================================================
+
+// PD ST. ANNA MENTENG — BACKEND PENDAFTARAN
+
+// Spreadsheet: Form responses 1
+
+// =====================================================
+
+
+
+// PENGATURAN YANG BOLEH DIUBAH
+
+const SPREADSHEET_ID = '1U6p_iVVOLDdyeHqDBrT3mbMInaASKa5EL2UrfXHw4FQ';
+
+const SHEET_NAME = 'Form responses 1';
+
+const MAX_QUOTA = 450;
+
+
+
+// Jadwal buka pendaftaran Desember 2026.
+
+const OPEN_DATE = '2026-12-07'; // Senin, 7 Desember 2026 (WIB)
+
+const OPEN_TIME = '07:58'; // Jam buka pendaftaran (WIB)
+
+const REGISTRATION_ENABLED = true;
+
+
+
+// MODE UJI: true = menulis ke tab uji, bukan tab pendaftaran asli.
+
+// Buat otomatis dengan menyalin judul kolom dari tab utama.
+
+// Untuk pendaftaran sungguhan, ubah menjadi false.
+
+const TEST_MODE = false;
+
+const TEST_SHEET_NAME = 'TEST Form responses 1';
+
+const TEST_MAX_QUOTA = 4;
+
+
+
+// Nama kolom yang akan dipakai / dibuat di sebelah kanan kolom Form.
+
+const REG_COL = 'No Registrasi';
+
+const REQUEST_COL = 'Request ID';
+
+
+
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  const action = String(p.action || '');
+
+  // API endpoints used by the existing public registration website.
+  if (action === 'getTotalRows') return jsonOrJsonp_(getRegistrationStatus_(), e);
+  if (action === 'getRegistrationResult') return jsonOrJsonp_(getRegistrationResult_(e), e);
+
+  // Public participant lookup page: /exec?umat=1
+  if (String(p.umat || '') === '1') {
+    return HtmlService.createHtmlOutputFromFile('Index_Umat')
+      .setTitle('Cek Registrasi PD St Anna Menteng')
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  }
+
+  // Committee attendance page: /exec
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Absensi PD St Anna Menteng')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
-.about-image {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    width: 100%;
+function doPost(e) {
+
+  let result;
+
+  try {
+
+    result = processRegistration_(e);
+
+  } catch (err) {
+
+    result = {
+
+      success: false,
+
+      code: 'SERVER_ERROR',
+
+      message: 'Terjadi gangguan saat memproses pendaftaran. Silakan periksa status sebelum mencoba kembali.',
+
+      detail: String(err && err.message ? err.message : err)
+
+    };
+
+  }
+
+
+
+  // The website receives this through postMessage from its hidden iframe.
+
+  const payload = JSON.stringify(result).replace(/</g, '\\\u003c');
+
+  const html = '<!doctype html><html><head><meta charset="utf-8"></head><body><script>' +
+
+    'try { window.parent.postMessage({type:"PD_REGISTRATION_RESULT", payload:' + payload + '}, "*"); } catch(e) {}' +
+
+    '</script><p>Permintaan selesai. Anda dapat kembali ke halaman pendaftaran.</p></body></html>';
+
+
+
+  return HtmlService.createHtmlOutput(html)
+
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+
 }
 
-.about-image img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 15px;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.13);
-}
 
-/* Kotak informasi acara */
 
-.pd-event-info {
-    background: #fbf5ed;
-    border: 1px solid #eadbc8;
-    border-radius: 12px;
-    padding: 22px;
-    color: #60482f;
-}
+function processRegistration_(e) {
 
-.pd-event-info h3 {
-    font-size: 17px;
-    color: #75502e;
-    margin: 0 0 18px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #e5d3bb;
-}
+  // Pengaman backend: pendaftaran hanya aktif untuk periode Desember 2026.
+  // Tolak permintaan sebelum membaca/menulis spreadsheet jika dinonaktifkan.
+  if (!REGISTRATION_ENABLED) {
+    return fail_('PENDAFTARAN_DITUTUP', 'Pendaftaran sedang ditutup oleh panitia.');
+  }
 
-.pd-event-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 17px;
-    line-height: 1.5;
-}
+  const p = (e && e.parameter) || {};
 
-.pd-event-item > span {
-    font-size: 20px;
-    min-width: 25px;
-}
+  const requestId = String(p.request_id || '').trim();
 
-.pd-event-item strong {
-    display: block;
-    font-size: 14px;
-    color: #34445f;
-}
+  const nickname = clean_(p.nama_panggilan);
 
-.pd-event-item small {
-    display: block;
-    font-size: 12px;
-    color: #777;
-    margin-top: 3px;
-}
+  const fullName = clean_(p.nama_lengkap);
 
-.pd-event-note {
-    margin-top: 12px;
-    padding-top: 14px;
-    border-top: 1px solid #e5d3bb;
-    font-size: 13px;
-    line-height: 1.7;
-    font-style: italic;
-    color: #95652e;
-}
+  const birthDate = String(p.tanggal_lahir || '').trim();
 
-/* Tampilan HP */
+  const phone = String(p.nomor_hp || '').replace(/\D/g, '');
 
-@media (max-width: 768px) {
-    .about-content {
-        grid-template-columns: 1fr;
-        gap: 22px;
+  const parish = clean_(p.asal_paroki);
+
+
+
+  if (!requestId) return fail_('DATA_TIDAK_LENGKAP', 'ID permintaan tidak ditemukan. Muat ulang halaman dan coba lagi.');
+
+  if (!nickname || !fullName || !phone || !parish) {
+
+    return fail_('DATA_TIDAK_LENGKAP', 'Mohon lengkapi Nama Panggilan, Nama Lengkap, Nomor HP, dan Asal Paroki/Gereja.');
+
+  }
+
+
+
+  const lock = LockService.getScriptLock();
+
+  lock.waitLock(30000);
+
+
+
+  try {
+
+    // Idempotency: same browser request ID returns the original result after a timeout/retry.
+
+    const props = PropertiesService.getScriptProperties();
+
+    const propKey = 'REQ_' + requestId.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 100);
+
+    const previous = props.getProperty(propKey);
+
+    if (previous) return JSON.parse(previous);
+
+
+
+    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+
+    const sheet = getActiveSheet_(ss);
+
+    if (!sheet) return fail_('SHEET_NOT_FOUND', 'Tab "' + SHEET_NAME + '" tidak ditemukan.');
+
+
+
+    ensureColumns_(sheet);
+
+    const data = sheet.getDataRange().getValues();
+
+    if (!data.length) return fail_('HEADER_NOT_FOUND', 'Baris judul kolom tidak ditemukan.');
+
+
+
+    const headers = data[0].map(v => String(v).trim());
+
+    const idx = headerIndexes_(headers);
+
+    if (idx.fullName < 0) {
+
+      return fail_('COLUMN_NOT_FOUND', 'Kolom nama lengkap tidak ditemukan. Pastikan judul kolomnya "Nama Lengkap".');
+
     }
 
-    .pd-event-info {
-        padding: 18px;
+
+
+    // Existing rows are actual responses. Ignore empty rows.
+
+    const registeredRows = [];
+
+    for (let r = 1; r < data.length; r++) {
+
+      if (clean_(data[r][idx.fullName])) registeredRows.push({ row: r + 1, values: data[r] });
+
     }
+
+
+
+    const normalizedNewName = normalizeName_(fullName);
+
+    for (const item of registeredRows) {
+
+      const existingName = normalizeName_(item.values[idx.fullName]);
+
+      if (existingName && existingName === normalizedNewName) {
+
+        let existingNumber = idx.reg >= 0 ? String(item.values[idx.reg] || '').trim() : '';
+
+        if (!existingNumber) {
+
+          existingNumber = String(ensureRegistrationNumber_(sheet, item.row, idx, registeredRows));
+
+        }
+
+        const duplicateResult = {
+
+          success: false,
+
+          code: 'DUPLICATE_NAME',
+
+          message: 'Nama Anda sudah terdaftar dengan Nomor Registrasi ' + existingNumber + '. Anda tidak perlu mendaftar kembali.',
+
+          nomor_registrasi: existingNumber
+
+        };
+
+        props.setProperty(propKey, JSON.stringify(duplicateResult));
+
+        return duplicateResult;
+
+      }
+
+    }
+
+
+
+    if (!REGISTRATION_ENABLED) {
+
+      const closed = fail_('PENDAFTARAN_DITUTUP', 'Pendaftaran sedang ditutup oleh panitia.');
+
+      props.setProperty(propKey, JSON.stringify(closed));
+
+      return closed;
+
+    }
+
+
+
+    if (!isOpenByTime_()) {
+
+      const notOpen = fail_('BELUM_DIBUKA', 'Pendaftaran dibuka pukul ' + OPEN_TIME + ' WIB.');
+
+      props.setProperty(propKey, JSON.stringify(notOpen));
+
+      return notOpen;
+
+    }
+
+
+
+    const quotaLimit = TEST_MODE ? TEST_MAX_QUOTA : MAX_QUOTA;
+
+    if (registeredRows.length >= quotaLimit) {
+
+      const full = fail_('KUOTA_PENUH', 'Mohon maaf, kuota ' + quotaLimit + ' peserta sudah terpenuhi.');
+
+      props.setProperty(propKey, JSON.stringify(full));
+
+      return full;
+
+    }
+
+
+
+    const nextNumber = nextRegistrationNumber_(registeredRows, idx);
+
+    const newRow = new Array(sheet.getLastColumn()).fill('');
+
+    if (idx.timestamp >= 0) newRow[idx.timestamp] = new Date();
+
+    if (idx.nickname >= 0) newRow[idx.nickname] = nickname;
+
+    if (idx.fullName >= 0) newRow[idx.fullName] = fullName;
+
+    if (idx.birthDate >= 0) newRow[idx.birthDate] = birthDate ? new Date(birthDate + 'T12:00:00') : '';
+
+    if (idx.phone >= 0) newRow[idx.phone] = phone;
+
+    if (idx.parish >= 0) newRow[idx.parish] = parish;
+
+    newRow[idx.reg] = nextNumber;
+
+    newRow[idx.request] = requestId;
+
+
+
+    sheet.appendRow(newRow);
+
+    const success = {
+
+      success: true,
+
+      code: 'REGISTERED',
+
+      message: 'Pendaftaran berhasil.',
+
+      nomor_registrasi: nextNumber,
+
+      nama_lengkap: fullName,
+
+      totalRows: registeredRows.length + 1,
+
+      remaining: Math.max(0, quotaLimit - registeredRows.length - 1)
+
+    };
+
+    props.setProperty(propKey, JSON.stringify(success));
+
+    return success;
+
+  } finally {
+
+    lock.releaseLock();
+
+  }
+
 }
 
 
-/* Highlight Kutipan Rohani */
 
-.about-text .pd-quote {
-    margin: 20px 0;
-    padding: 15px 18px;
-    background: #fbf5ed;
-    border-left: 4px solid #ae7b45;
-    border-radius: 5px;
+function getRegistrationResult_(e) {
 
-    color: #75502e;
-    font-size: 14px;
-    font-weight: 600;
-    font-style: italic;
-    line-height: 1.75;
+  const requestId = String((e && e.parameter && e.parameter.request_id) || '').trim();
 
-    box-shadow: 0 2px 8px rgba(139, 90, 43, 0.06);
+  if (!requestId) {
+    return { success: false, code: 'REQUEST_ID_MISSING', message: 'Request ID tidak ditemukan.' };
+  }
+
+  const props = PropertiesService.getScriptProperties();
+  const propKey = 'REQ_' + requestId.replace(/[^a-zA-Z0-9\_-]/g, '').slice(0, 100);
+  const previous = props.getProperty(propKey);
+
+  if (previous) {
+    try {
+      return { success: true, found: true, result: JSON.parse(previous) };
+    } catch (err) {}
+  }
+
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sheet = getActiveSheet_(ss);
+  if (!sheet) {
+    return { success: false, code: 'SHEET_NOT_FOUND', message: 'Tab pendaftaran tidak ditemukan.' };
+  }
+
+  ensureColumns_(sheet);
+  const data = sheet.getDataRange().getValues();
+  if (!data.length) return { success: true, found: false };
+
+  const headers = data[0].map(v => String(v).trim());
+  const idx = headerIndexes_(headers);
+  if (idx.request < 0) return { success: true, found: false };
+
+  for (let r = 1; r < data.length; r++) {
+    const rowRequestId = String(data[r][idx.request] || '').trim();
+    if (rowRequestId !== requestId) continue;
+
+    const number = idx.reg >= 0 ? String(data[r][idx.reg] || '').trim() : '';
+    const fullName = idx.fullName >= 0 ? clean_(data[r][idx.fullName]) : '';
+
+    return {
+      success: true,
+      found: true,
+      result: {
+        success: true,
+        code: 'REGISTERED',
+        message: 'Pendaftaran berhasil.',
+        nomor_registrasi: number,
+        nama_lengkap: fullName
+      }
+    };
+  }
+
+  return { success: true, found: false };
 }
 
-</style>
-
-     
-                <!-- About Section -->
-        <section>
-            <h2 class="section-title">✟ Komunitas kami ✟</h2>
-            <div class="about-content">
-                <div class="about-image">
-                    <img src="./assets/cello.JPG" alt="PD Santa Anna Menteng"
-                         onerror="this.src='https://via.placeholder.com/400x500/8B5A2B/f4e4c1?text=PD+Santa+Anna+Menteng'">
-                </div>
-                <div class="about-text">
-                    <h2>PD Santa Anna Menteng</h2>
-                    <p>
-                        Persekutuan Doa Santa Anna Menteng adalah komunitas iman Katolik yang berdedikasi untuk
-                        membangun umat yang kokoh dalam iman, penuh kasih, dan melayani sesama.
-                    </p>
-                    <p>
-                        Kami percaya bahwa setiap orang memiliki panggilan unik untuk menjadi saksi Kristus
-                        di dunia. Melalui berbagai kegiatan rohani, persekutuan, dan pelayanan, kami bersama-sama
-                        bertumbuh dalam iman dan memperdalam hubungan dengan Tuhan.
-                    </p>
-                    <p>
-                        <strong>"Datang sebagai saudara, pulang dengan iman yang dikuatkan."</strong><br>
-                        Ini adalah visi kami untuk setiap pertemuan. Bergabunglah bersama kami dalam
-                        perjalanan iman yang penuh makna dan kebersamaan.
-                    </p>
-                </div>
-            </div>
-        </section>
 
 
-<!-- YouTube Section -->
-<section>
-    <h2 class="section-title">✟ Pengajaran & Inspirasi ✟</h2>
+function getRegistrationStatus_() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sheet = getActiveSheet_(ss);
+  if (!sheet) return { success: false, code: 'SHEET_NOT_FOUND', message: 'Tab "' + SHEET_NAME + '" tidak ditemukan.' };
 
-    <div class="youtube-intro">
-        Temukan berbagai materi pengajaran, sharing iman, dan inspirasi rohani<br>
-        dari pengalaman pertemuan-pertemuan kami
-    </div>
+  ensureColumns_(sheet);
+  const data = sheet.getDataRange().getDisplayValues();
+  if (!data.length) return { success: false, code: 'HEADER_NOT_FOUND', message: 'Baris judul kolom tidak ditemukan.' };
 
-    <div class="video-grid">
+  const headers = data[0].map(v => String(v).trim());
+  const idx = headerIndexes_(headers);
+  if (idx.fullName < 0) return { success: false, code: 'COLUMN_NOT_FOUND', message: 'Kolom Nama Lengkap tidak ditemukan.' };
 
-        <!-- Video 1 -->
-        <div class="video-card">
-            <div class="video-thumbnail">
-                <iframe src="https://youtube.com/embed/c7k7ut1JiQk"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen></iframe>
-            </div>
-            <div class="video-info">
-                <h3>Percaya Dia</h3>
-                <p>Bersama Merry Riana dan Rm. Susilo Wijoyo, Pr.</p>
-            </div>
-        </div>
+  // Hitung peserta aktif dari baris yang memiliki Nama Lengkap.
+  // Jika No Registrasi tersedia, gunakan nomor unik agar satu peserta
+  // tidak terhitung dua kali. Peserta lama tetap dipertahankan.
+  const uniqueRegistrationNumbers = new Set();
+  let rowsWithName = 0;
+  for (let r = 1; r < data.length; r++) {
+    const fullName = String(data[r][idx.fullName] || '').trim();
+    if (!fullName) continue;
+    rowsWithName++;
+    const regNo = idx.reg >= 0 ? String(data[r][idx.reg] || '').trim() : '';
+    if (regNo) uniqueRegistrationNumbers.add(regNo);
+  }
+  const total = uniqueRegistrationNumbers.size > 0
+    ? uniqueRegistrationNumbers.size
+    : rowsWithName;
 
-        <!-- Video 2 -->
-        <div class="video-card">
-            <div class="video-thumbnail">
-                <iframe src="https://youtube.com/embed/LX4byifwe1E"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen></iframe>
-            </div>
-            <div class="video-info">
-                <h3>🎊🎉 HUT PD St. Anna Menteng ke - 22 🎉🎊</h3>
-                <p>Perayaan Syukur</p>
-            </div>
-        </div>
+  const openByTime = isOpenByTime_();
+  const quotaLimit = TEST_MODE ? TEST_MAX_QUOTA : MAX_QUOTA;
+  const remaining = Math.max(0, quotaLimit - total);
+  const isOpen = REGISTRATION_ENABLED && openByTime && remaining > 0;
 
-        <!-- Video 3 -->
-        <div class="video-card">
-            <div class="video-thumbnail">
-                <iframe src="https://www.youtube.com/embed/UXDexezr_Dw"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen></iframe>
-            </div>
-            <div class="video-info">
-                <h3>Misa Awal Tahun bersama Romo Koko</h3>
-                <p>Merayakan awal tahun dengan Misa bersama Romo Koko dalam semangat iman yang baru.</p>
-            </div>
-        </div>
-
-        <!-- Video 4 -->
-        <div class="video-card">
-            <div class="video-thumbnail">
-                <iframe src="https://www.youtube.com/embed/aTlizup6CpQ"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen></iframe>
-            </div>
-            <div class="video-info">
-                <h3>Rm. Eko Wahyu, OSC - "Beriman Bersama Maria"</h3>
-                <p>Pengajaran mendalam tentang iman bersama Bunda Maria oleh Rm. Eko Wahyu, OSC.</p>
-            </div>
-        </div>
-
-    </div>
-    <!-- Penutup Video Grid -->
-
-<!-- Tombol Kunjungi Channel YouTube -->
-<div class="youtube-cta">
-    <a href="https://www.youtube.com/@pd.stannamenteng7677"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="channel-link">
-        📽️ Kunjungi Channel YouTube Kami
-    </a>
-</div>
-    
-</section>
-<!-- End YouTube Section -->
+  return {
+    success: true,
+    totalRows: total,
+    maxQuota: quotaLimit,
+    remaining: remaining,
+    openDate: OPEN_DATE,
+    openTime: OPEN_TIME,
+    registrationEnabled: REGISTRATION_ENABLED,
+    openByTime: openByTime,
+    isOpen: isOpen,
+    statusCode: !REGISTRATION_ENABLED ? 'MANUALLY_CLOSED' : (!openByTime ? 'NOT_OPEN_YET' : (remaining <= 0 ? 'QUOTA_FULL' : 'OPEN'))
+  };
+}
 
 
-    </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-cross">†</div>
-        <p><strong>© 2026 PD Santa Anna Menteng</strong></p>
-        <p style="font-style: italic;">"Tuhan memberkati orang yang setia"</p>
-    </footer>
+function ensureColumns_(sheet) {
 
-    <script>
-        // =====================================================
-        // REGISTRASI MISA SYUKUR AKHIR TAHUN 2026
-        // Form POST ke Apps Script melalui iframe tersembunyi.
-        // =====================================================
-        (function () {
-            const scriptUrl = 'https://script.google.com/macros/s/AKfycbzAAcRO2GcWTNhwuEO5ENE0t_iE9SPTHbaqdVoAcvaVlZMwRM0R64wE1sXelfWnkyO9/exec';
-            const form = document.getElementById('registration-form');
-            const statusEl = document.getElementById('registration-status');
-            const resultEl = document.getElementById('registration-result');
-            const submitBtn = document.getElementById('registration-submit');
-            const frame = document.getElementById('registration-result-frame');
-            const callbackName = '__pdRegistrationStatusCallback';
-            if (!form) return;
+  const lastColumn = Math.max(sheet.getLastColumn(), 1);
 
-            function showResult(message, kind) {
-                resultEl.textContent = message;
-                resultEl.className = 'message ' + (kind || 'error');
-                resultEl.style.display = 'block';
-            }
-
-            function makeRequestId() {
-                return 'PDSTA-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
-            }
-
-            function updateStatus(data) {
-                if (!data || !data.success) {
-                    statusEl.textContent = 'Status pendaftaran belum dapat diperiksa. Silakan muat ulang halaman beberapa saat lagi.';
-                    form.querySelectorAll('input,button').forEach(el => el.disabled = true);
-                    return;
-                }
-                const count = Number(data.totalRows || 0);
-                const quota = Number(data.maxQuota || 450);
-                if (data.isOpen) {
-                    statusEl.textContent = 'Pendaftaran dibuka. ' + count + ' dari ' + quota + ' kuota telah terisi. Sisa ' + Math.max(0, quota-count) + ' tempat.';
-                    return;
-                }
-                form.querySelectorAll('input,button').forEach(el => el.disabled = true);
-                if (data.statusCode === 'NOT_OPEN_YET') {
-                    statusEl.textContent = 'Pendaftaran belum dibuka. Pendaftaran dimulai Senin, 7 Desember 2026 pukul 08.00 WIB.';
-                } else if (data.statusCode === 'QUOTA_FULL') {
-                    statusEl.textContent = 'Mohon maaf, kuota 450 peserta telah terpenuhi. Pendaftaran ditutup.';
-                } else {
-                    statusEl.textContent = 'Pendaftaran saat ini ditutup oleh panitia.';
-                }
-            }
-
-            // Form disembunyikan sampai jadwal pembukaan tiba (WIB).
-            // Setelah waktunya tiba, backend tetap menjadi penentu final status dan kuota.
-            form.style.display = 'none';
-
-            function getJakartaNowParts() {
-                const parts = new Intl.DateTimeFormat('en-CA', {
-                    timeZone: 'Asia/Jakarta',
-                    year: 'numeric', month: '2-digit', day: '2-digit',
-                    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-                }).formatToParts(new Date());
-                const values = {};
-                parts.forEach(part => { if (part.type !== 'literal') values[part.type] = part.value; });
-                return values;
-            }
-
-            function isOpeningTimeReached() {
-                const t = getJakartaNowParts();
-                const current = Number(t.year + t.month + t.day + t.hour + t.minute);
-                const opening = 202612070758;
-                return current >= opening;
-            }
-
-            function checkBackendStatus() {
-                statusEl.textContent = 'Memeriksa status pendaftaran dan sisa kuota...';
-                window[callbackName] = function (data) {
-                    if (!data || !data.success) {
-                        form.style.display = 'none';
-                        statusEl.textContent = 'Status pendaftaran belum dapat diperiksa. Silakan muat ulang halaman.';
-                        return;
-                    }
-
-                    const total = Number(data.totalRows || 0);
-                    const quota = Number(data.maxQuota || 450);
-                    const remaining = Number(data.remaining != null ? data.remaining : Math.max(0, quota-total));
-                    const countText = 'Kuota tersisa ' + remaining + ' peserta.';
-
-                    if (data.isOpen) {
-                        statusEl.textContent = 'Pendaftaran telah dibuka. ' + countText;
-                        form.style.display = 'block';
-                        form.querySelectorAll('input, button').forEach(el => el.disabled = false);
-                        return;
-                    }
-
-                    form.style.display = 'none';
-                    if (data.statusCode === 'QUOTA_FULL') {
-                        statusEl.textContent = 'Mohon maaf, kuota telah terpenuhi. Pendaftaran ditutup.';
-                    } else if (data.statusCode === 'NOT_OPEN_YET') {
-                        statusEl.textContent = 'Pendaftaran belum dibuka. Pendaftaran dimulai Senin, 7 Desember 2026 pukul 08.00 WIB.';
-                    } else {
-                        statusEl.textContent = 'Pendaftaran saat ini ditutup oleh panitia.';
-                    }
-                };
-
-                const statusScript = document.createElement('script');
-                statusScript.src = scriptUrl + '?action=getTotalRows&callback=' + callbackName + '&_=' + Date.now();
-                statusScript.onerror = function () {
-                    form.style.display = 'none';
-                    statusEl.textContent = 'Status pendaftaran belum dapat diperiksa. Silakan muat ulang halaman.';
-                };
-                document.head.appendChild(statusScript);
-            }
-
-            // Periksa backend saat halaman dibuka dan ulangi berkala agar status/kuota selalu baru.
-            function refreshRegistrationStatus() {
-                if (isOpeningTimeReached()) checkBackendStatus();
-                else {
-                    form.style.display = 'none';
-                    statusEl.textContent = 'Pendaftaran belum dibuka. Pendaftaran dimulai Senin, 7 Desember 2026 pukul 08.00 WIB.';
-                }
-            }
-            refreshRegistrationStatus();
-            window.setInterval(refreshRegistrationStatus, 30000);
-
-            form.addEventListener('submit', function () {
-                document.getElementById('request_id').value = makeRequestId();
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'MENGIRIM PENDAFTARAN...';
-                resultEl.style.display = 'none';
-            });
-
-            window.addEventListener('message', function (event) {
-                if (!event.data || event.data.type !== 'PD_REGISTRATION_RESULT') return;
-                let result;
-                try {
-                    result = typeof event.data.payload === 'string'
-                        ? JSON.parse(event.data.payload)
-                        : event.data.payload;
-                } catch (err) {
-                    showResult('Respons pendaftaran tidak dapat dibaca. Silakan cek status registrasi sebelum mencoba kembali.', 'error');
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'DAFTAR SEKARANG';
-                    return;
-                }
-
-                if (result && result.success) {
-                    const formData = new FormData(form);
-                    const participant = {
-                        nama_panggilan: String(formData.get('nama_panggilan') || '').trim(),
-                        nama_lengkap: String(formData.get('nama_lengkap') || '').trim(),
-                        tanggal_lahir: String(formData.get('tanggal_lahir') || '').trim(),
-                        nomor_hp: String(formData.get('nomor_hp') || '').trim(),
-                        asal_paroki: String(formData.get('asal_paroki') || '').trim(),
-                        nomor_registrasi: String(result.nomor_registrasi || '').trim()
-                    };
-
-                    if (!participant.nomor_registrasi) {
-                        showResult('Pendaftaran sudah diproses, tetapi nomor registrasi belum terbaca. Mohon cek registrasi sebelum mengirim ulang.', 'error');
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = 'CEK STATUS REGISTRASI';
-                        return;
-                    }
-
-                    try {
-                        sessionStorage.setItem('userData', JSON.stringify(participant));
-                        sessionStorage.setItem('nomor_registrasi', participant.nomor_registrasi);
-                    } catch (storageError) {
-                        showResult('Pendaftaran berhasil dengan nomor ' + participant.nomor_registrasi + ', tetapi browser tidak dapat menyimpan data untuk halaman konfirmasi. Mohon simpan nomor ini.', 'success');
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = 'PENDAFTARAN BERHASIL';
-                        return;
-                    }
-
-                    showResult('Pendaftaran berhasil! Nomor registrasi Anda: ' + participant.nomor_registrasi + '. Mengarahkan ke halaman konfirmasi...', 'success');
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = 'PENDAFTARAN BERHASIL';
-                    statusEl.textContent = 'Pendaftaran Anda telah tercatat. Terima kasih.';
-                    setTimeout(() => { window.location.href = 'success.html'; }, 700);
-                } else {
-                    showResult((result && result.message) || 'Pendaftaran belum berhasil. Silakan periksa data Anda.', 'error');
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'DAFTAR SEKARANG';
-                    // Refresh status after a rejected submission, e.g. quota just became full.
-                    const refresh = document.createElement('script');
-                    refresh.src = scriptUrl + '?action=getTotalRows&callback=' + callbackName + '&_=' + Date.now();
-                    document.head.appendChild(refresh);
-                }
-            });
-        })();
+  const headers = sheet.getRange(1, 1, 1, lastColumn).getValues()[0].map(v => String(v).trim());
 
 
-    </script>
-</body>
-</html>
+
+  if (headers.indexOf(REG_COL) === -1) {
+
+    sheet.getRange(1, sheet.getLastColumn() + 1).setValue(REG_COL);
+
+  }
+
+  const currentHeaders = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(v => String(v).trim());
+
+  if (currentHeaders.indexOf(REQUEST_COL) === -1) {
+
+    sheet.getRange(1, sheet.getLastColumn() + 1).setValue(REQUEST_COL);
+
+  }
+
+}
+
+
+
+function headerIndexes_(headers) {
+
+  const find = (...names) => {
+
+    const lower = headers.map(h => String(h).trim().toLowerCase());
+
+    for (const name of names) {
+
+      const i = lower.indexOf(name.toLowerCase());
+
+      if (i >= 0) return i;
+
+    }
+
+    return -1;
+
+  };
+
+  return {
+
+    timestamp: find('Timestamp', 'Cap waktu', 'Stempel waktu'),
+
+    nickname: find('Nama Panggilan', 'nama_panggilan'),
+
+    fullName: find('Nama Lengkap', 'nama_lengkap'),
+
+    birthDate: find('Tanggal Lahir', 'tanggal_lahir'),
+
+    phone: find('Nomor HP', 'Nomor Hp', 'nomor_hp', 'No HP', 'No. HP'),
+
+    parish: find('Asal Paroki / Gereja', 'Asal Paroki', 'asal_paroki'),
+
+    reg: find(REG_COL),
+
+    request: find(REQUEST_COL)
+
+  };
+
+}
+
+
+
+function ensureRegistrationNumber_(sheet, rowNumber, idx, registeredRows) {
+
+  // Backfill a number for an older row that predates this script.
+
+  const number = nextRegistrationNumber_(registeredRows, idx);
+
+  sheet.getRange(rowNumber, idx.reg + 1).setValue(number);
+
+  return number;
+
+}
+
+
+
+function nextRegistrationNumber_(registeredRows, idx) {
+
+  let max = 0;
+
+  for (const item of registeredRows) {
+
+    const value = idx.reg >= 0 ? String(item.values[idx.reg] || '').trim() : '';
+
+    const match = value.match(/(\d+)/);
+
+    if (match) max = Math.max(max, Number(match[1]));
+
+  }
+
+  // If older rows have no number, use row count as a safe sequential fallback.
+
+  if (max === 0) max = registeredRows.length;
+
+  return String(max + 1);
+
+}
+
+
+
+function normalizeName_(name) {
+
+  return clean_(name).toLocaleLowerCase('id-ID').replace(/\s+/g, ' ');
+
+}
+
+
+
+function clean_(value) {
+
+  return String(value == null ? '' : value).trim().replace(/\s+/g, ' ');
+
+}
+
+
+
+function isOpenByTime_() {
+
+  if (TEST_MODE) return true; // Agar uji bisa dilakukan kapan saja.
+
+  const tz = 'Asia/Jakarta';
+
+  const now = new Date();
+
+  const currentDate = Utilities.formatDate(now, tz, 'yyyy-MM-dd');
+
+  const currentTime = Utilities.formatDate(now, tz, 'HH:mm');
+
+  if (currentDate < OPEN_DATE) return false;
+
+  if (currentDate > OPEN_DATE) return true;
+
+  return currentTime >= OPEN_TIME;
+
+}
+
+
+
+function getActiveSheet_(ss) {
+
+  if (!TEST_MODE) return ss.getSheetByName(SHEET_NAME);
+
+
+
+  let testSheet = ss.getSheetByName(TEST_SHEET_NAME);
+
+  if (testSheet) return testSheet;
+
+
+
+  const source = ss.getSheetByName(SHEET_NAME);
+
+  if (!source) return null;
+
+
+
+  testSheet = ss.insertSheet(TEST_SHEET_NAME);
+
+  const sourceLastColumn = Math.max(source.getLastColumn(), 1);
+
+  const headers = source.getRange(1, 1, 1, sourceLastColumn).getValues();
+
+  testSheet.getRange(1, 1, 1, headers[0].length).setValues(headers);
+
+  return testSheet;
+
+}
+
+
+
+function fail_(code, message) {
+
+  return { success: false, code: code, message: message };
+
+}
+
+
+
+function jsonOrJsonp_(data, e) {
+
+  const callback = e && e.parameter && e.parameter.callback;
+
+  const json = JSON.stringify(data).replace(/</g, '\\\u003c');
+
+  if (callback && /^[a-zA-Z_$][0-9a-zA-Z_$.]*$/.test(callback)) {
+
+    return ContentService.createTextOutput(callback + '(' + json + ');')
+
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+
+  }
+
+  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+
+}
+
+
+
+// Run manually once from the Apps Script editor to verify spreadsheet/tab access.
+
+function testConnection() {
+
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+
+  const sheet = getActiveSheet_(ss);
+
+  if (!sheet) throw new Error('Tab tidak ditemukan: ' + SHEET_NAME);
+
+  Logger.log('Spreadsheet: ' + ss.getName());
+
+  Logger.log('Tab: ' + sheet.getName());
+
+  Logger.log('Last row: ' + sheet.getLastRow());
+
+}
+
+
+/************************************************************
+ * ABSENSI TERPADU — menggunakan Form responses 1 sebagai data utama.
+ * Kolom pendaftaran asli (A:I) tidak ditimpa. Kolom absensi
+ * dibuat/dipakai berdasarkan judul kolom di sebelah kanan.
+ ************************************************************/
+const ATTENDANCE_LOGO_FILE_ID = '1hCo_CmY4jcfPbLWX4ipOLzYOUwpsDELy';
+const ATTENDANCE_RESET_PIN = '2580'; // Ganti sebelum penggunaan publik jika diperlukan.
+const GO_SHOW_START_NUMBER = 571; // Nomor setelah rentang undangan 500-570.
+
+function attendanceSheet_() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) throw new Error('Tab data utama tidak ditemukan: ' + SHEET_NAME);
+  ensureColumns_(sh);
+  ensureAttendanceColumns_(sh);
+  return sh;
+}
+
+function attendanceHeaderMap_(sh) {
+  const headers = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0]
+    .map(v => String(v || '').trim().toLowerCase());
+  const find = (...names) => {
+    for (const n of names) { const i = headers.indexOf(n.toLowerCase()); if (i >= 0) return i + 1; }
+    return -1;
+  };
+  return {
+    timestamp: find('timestamp', 'column 1'),
+    nickname: find('nama panggilan'),
+    fullName: find('nama lengkap'),
+    birthDate: find('tanggal lahir (tidak wajib di isi)', 'tanggal lahir'),
+    phone: find('nomor hp', 'nomor handphone', 'no hp'),
+    parish: find('asal paroki / gereja', 'asal paroki/gereja', 'paroki', 'gereja'),
+    doubleInput: find('column 2', 'dobel input', 'double input'),
+    reg: find('no registrasi', 'nomor registrasi', 'no. registrasi'),
+    request: find('request id'),
+    status: find('status kehadiran'),
+    time: find('waktu kehadiran'),
+    kind: find('jenis peserta')
+  };
+}
+
+function ensureAttendanceColumns_(sh) {
+  const current = sh.getLastColumn();
+  const headers = sh.getRange(1, 1, 1, Math.max(current, 1)).getDisplayValues()[0]
+    .map(v => String(v || '').trim().toLowerCase());
+  [['status kehadiran','Status Kehadiran'],['waktu kehadiran','Waktu Kehadiran'],['jenis peserta','Jenis Peserta']]
+    .forEach(([key, label]) => {
+      if (headers.indexOf(key) < 0) {
+        const col = sh.getLastColumn() + 1;
+        sh.getRange(1, col).setValue(label);
+        headers.push(key);
+      }
+    });
+}
+
+function attendanceRows_() {
+  const sh = attendanceSheet_();
+  const map = attendanceHeaderMap_(sh);
+  const last = sh.getLastRow();
+  const width = sh.getLastColumn();
+  return { sh, map, rows: last >= 2 ? sh.getRange(2, 1, last - 1, width).getDisplayValues() : [], width };
+}
+
+function getLogo() {
+  return { success: true, url: 'https://drive.google.com/thumbnail?id=' + ATTENDANCE_LOGO_FILE_ID + '&sz=w500' };
+}
+
+function isStatusSelesai(status) {
+  const s = String(status || '').trim().toUpperCase();
+  return s === 'SUDAH' || s === 'HADIR' || s.indexOf('DOBEL - DIWAKILI NO ') === 0;
+}
+function isStatusSelesaiUmat_(status) { return isStatusSelesai(status); }
+
+function cariPeserta(nomor) {
+  nomor = String(nomor || '').trim();
+  if (!nomor) return { success: false, message: 'Silakan masukkan nomor peserta.' };
+  const d = attendanceRows_();
+  const m = d.map;
+  if (m.reg < 1 || m.fullName < 1) return { success:false, message:'Kolom No Registrasi atau Nama Lengkap tidak ditemukan.' };
+  for (let i=0; i<d.rows.length; i++) {
+    const row=d.rows[i], no=String(row[m.reg-1]||'').trim();
+    if (no !== nomor) continue;
+    const status=String(row[m.status-1]||'').trim();
+    return {
+      success:true, already:isStatusSelesai(status), represented:status.toUpperCase().indexOf('DOBEL - DIWAKILI NO ')===0,
+      representativeNo: status.toUpperCase().indexOf('DIWAKILI NO ')===0 ? status.substring(status.toUpperCase().indexOf('DIWAKILI NO ')+12).trim() : '',
+      rowNumber:i+2, nomor:no,
+      nama:String(row[(m.nickname>0?m.nickname:m.fullName)-1]||'').trim(),
+      namaLengkap:String(row[m.fullName-1]||'Nama tidak tersedia').trim(),
+      paroki:m.parish>0?String(row[m.parish-1]||'-').trim():'-',
+      doubleText:m.doubleInput>0?String(row[m.doubleInput-1]||'').trim():'',
+      status:status, waktu:m.time>0?String(row[m.time-1]||'').trim():''
+    };
+  }
+  return { success:false, message:'Nomor ' + nomor + ' tidak ditemukan.' };
+}
+
+function konfirmasiPeserta(rowNumber) {
+  const lock=LockService.getScriptLock();
+  try {
+    lock.waitLock(15000);
+    const sh=attendanceSheet_(), m=attendanceHeaderMap_(sh);
+    rowNumber=Number(rowNumber);
+    if (!rowNumber || rowNumber<2 || rowNumber>sh.getLastRow()) return {success:false,message:'Data peserta tidak valid.'};
+    const no=String(sh.getRange(rowNumber,m.reg).getDisplayValue()||'').trim();
+    const name=String(sh.getRange(rowNumber,m.fullName).getDisplayValue()||'').trim();
+    const parish=m.parish>0?String(sh.getRange(rowNumber,m.parish).getDisplayValue()||'-').trim():'-';
+    const existing=String(sh.getRange(rowNumber,m.status).getDisplayValue()||'').trim();
+    if (isStatusSelesai(existing)) return {success:true,already:true,nomor:no,namaLengkap:name,paroki:parish,waktu:String(sh.getRange(rowNumber,m.time).getDisplayValue()||''),message:name+' sudah tercatat hadir.'};
+    const now=new Date();
+    sh.getRange(rowNumber,m.status).setValue('SUDAH');
+    sh.getRange(rowNumber,m.time).setValue(now).setNumberFormat('dd/MM/yyyy HH:mm:ss');
+    SpreadsheetApp.flush();
+    return {success:true,already:false,nomor:no,namaLengkap:name,paroki:parish,waktu:Utilities.formatDate(now,'Asia/Jakarta','dd/MM/yyyy HH:mm:ss'),message:name+' berhasil dicatat hadir.'};
+  } catch(err) { return {success:false,message:'Gagal mencatat kehadiran: '+err.message}; }
+  finally { try{lock.releaseLock();}catch(e){} }
+}
+
+function getStatistik() {
+  const d=attendanceRows_(), m=d.map; let total=0,sudah=0,gosh=0;
+  d.rows.forEach(row=>{
+    const no=m.reg>0?String(row[m.reg-1]||'').trim():''; if(!no) return;
+    total++; if(m.status>0 && isStatusSelesai(row[m.status-1])) sudah++;
+    if(m.kind>0 && String(row[m.kind-1]||'').trim().toUpperCase()==='GO SHOW') gosh++;
+  });
+  return {total,sudah,belum:total-sudah,gosh};
+}
+
+function searchPeserta(query) {
+  query=String(query||'').trim();
+  if(!query) return {success:false,results:[],message:'Kata pencarian kosong.'};
+  const d=attendanceRows_(),m=d.map,q=query.toLowerCase(),digits=query.replace(/\D/g,''),onlyDigits=/^\d+$/.test(query),results=[];
+  d.rows.forEach((row,i)=>{
+    const no=m.reg>0?String(row[m.reg-1]||'').trim():''; if(!no)return;
+    const nama=String((m.fullName>0?row[m.fullName-1]:'')||(m.nickname>0?row[m.nickname-1]:'')||'').trim();
+    const hp=m.phone>0?String(row[m.phone-1]||'').trim():'';
+    const parish=m.parish>0?String(row[m.parish-1]||'-').trim():'-';
+    const status=m.status>0?String(row[m.status-1]||'').trim():'';
+    const kind=m.kind>0?String(row[m.kind-1]||'').trim():'';
+    if ((onlyDigits && no===query) || nama.toLowerCase().includes(q) || (hp && (hp.toLowerCase().includes(q)||(digits&&hp.replace(/\D/g,'').includes(digits))))) {
+      results.push({rowNumber:i+2,no,nama,hp,paroki:parish,status,jenis:kind,already:isStatusSelesai(status)});
+    }
+  });
+  return {success:true,results:results.slice(0,50)};
+}
+
+function tambahPesertaBaru(namaLengkap, nomorHp, paroki) {
+  namaLengkap=String(namaLengkap||'').trim(); nomorHp=String(nomorHp||'').trim(); paroki=String(paroki||'').trim();
+  if(!namaLengkap||!nomorHp||!paroki) return {success:false,message:'Nama lengkap, Nomor HP, dan Asal Paroki/Gereja wajib diisi.'};
+  const lock=LockService.getScriptLock();
+  try {
+    lock.waitLock(15000);
+    const sh=attendanceSheet_(),m=attendanceHeaderMap_(sh),last=sh.getLastRow();
+    const data=last>=2?sh.getRange(2,1,last-1,sh.getLastColumn()).getDisplayValues():[];
+    // Hindari menambahkan ulang nama yang sudah ada.
+    const norm=normalizeName_(namaLengkap);
+    for(let i=0;i<data.length;i++){
+      const existing=String((m.fullName>0?data[i][m.fullName-1]:'')||'').trim();
+      if(existing && normalizeName_(existing)===norm) return {success:false,code:'DUPLICATE_NAME',message:'Nama ini sudah ada dalam daftar dengan nomor '+String(data[i][m.reg-1]||'')+'. Cari peserta tersebut, jangan tambahkan ulang.'};
+    }
+    let maxNo=GO_SHOW_START_NUMBER-1;
+    data.forEach(row=>{const n=parseInt(String(m.reg>0?row[m.reg-1]:'').trim(),10);if(!isNaN(n)&&n>maxNo)maxNo=n;});
+    const newNo=String(maxNo+1),newRow=new Array(sh.getLastColumn()).fill(''),now=new Date();
+    if(m.timestamp>0)newRow[m.timestamp-1]=now;
+    if(m.nickname>0)newRow[m.nickname-1]=namaLengkap;
+    if(m.fullName>0)newRow[m.fullName-1]=namaLengkap;
+    if(m.phone>0)newRow[m.phone-1]=nomorHp;
+    if(m.parish>0)newRow[m.parish-1]=paroki;
+    if(m.reg>0)newRow[m.reg-1]=newNo;
+    if(m.status>0)newRow[m.status-1]='SUDAH';
+    if(m.time>0)newRow[m.time-1]=now;
+    if(m.kind>0)newRow[m.kind-1]='GO SHOW';
+    sh.appendRow(newRow);
+    const time=Utilities.formatDate(now,'Asia/Jakarta','dd/MM/yyyy HH:mm:ss');
+    return {success:true,nomor:newNo,namaLengkap,nomorHp,paroki,waktu:time,message:namaLengkap+', data sudah dicatat. Nomor registrasi Anda '+newNo+'. Silakan masuk.'};
+  } catch(err) {return {success:false,message:'Gagal menyimpan peserta baru: '+err.message};}
+  finally {try{lock.releaseLock();}catch(e){}}
+}
+
+function resetSemua(pin) {
+  if(String(pin||'').trim()!==ATTENDANCE_RESET_PIN) return {success:false,message:'PIN RESET salah.'};
+  const lock=LockService.getScriptLock();
+  try {
+    lock.waitLock(15000); const sh=attendanceSheet_(),m=attendanceHeaderMap_(sh),last=sh.getLastRow();
+    if(last<2)return {success:true,message:'Tidak ada data untuk di-reset.'};
+    sh.getRange(2,m.status,last-1,1).clearContent(); sh.getRange(2,m.time,last-1,1).clearContent();
+    SpreadsheetApp.flush(); return {success:true,message:'Status kehadiran berhasil di-reset. Data pendaftaran tetap aman.'};
+  } catch(err){return {success:false,message:'Reset gagal: '+err.message};}
+  finally{try{lock.releaseLock();}catch(e){}}
+}
+
+function cekNomorUmat(nomor) {
+  nomor=String(nomor||'').trim(); if(!nomor)return {success:false,message:'Silakan masukkan nomor registrasi.'};
+  const d=attendanceRows_(),m=d.map;
+  for(let i=0;i<d.rows.length;i++){
+    const row=d.rows[i],no=m.reg>0?String(row[m.reg-1]||'').trim():'';
+    if(no===nomor){
+      return {success:true,nomor:no,nama:String((m.fullName>0?row[m.fullName-1]:'')||(m.nickname>0?row[m.nickname-1]:'')||'Peserta').trim(),paroki:m.parish>0?String(row[m.parish-1]||'').trim():'',already:false,represented:false};
+    }
+  }
+  return {success:false,message:'Nomor registrasi '+nomor+' belum ditemukan dalam daftar.'};
+}
+
+function searchUmat(query) {
+  query=String(query||'').trim(); if(!query)return {success:false,results:[],message:'Silakan masukkan nama atau nomor HP.'};
+  const d=attendanceRows_(),m=d.map,q=query.toLowerCase(),digits=query.replace(/\D/g,''),onlyDigits=/^\d+$/.test(query),results=[];
+  d.rows.forEach(row=>{
+    const no=m.reg>0?String(row[m.reg-1]||'').trim():''; if(!no)return;
+    const nama=String((m.fullName>0?row[m.fullName-1]:'')||(m.nickname>0?row[m.nickname-1]:'')||'').trim();
+    const hp=m.phone>0?String(row[m.phone-1]||'').trim():'';
+    const paroki=m.parish>0?String(row[m.parish-1]||'-').trim():'-';
+    if((onlyDigits&&no===query)||nama.toLowerCase().includes(q)||(hp&&(hp.toLowerCase().includes(q)||(digits&&hp.replace(/\D/g,'').includes(digits))))) {
+      results.push({no,nama,hp:hp?('••••'+hp.replace(/\D/g,'').slice(-4)):'-',paroki,already:false});
+    }
+  });
+  return {success:true,results:results.slice(0,50)};
+}
+
+// Verifikasi konfigurasi koneksi; aman untuk dijalankan manual.
+function testIntegratedConnection() {
+  const sh=attendanceSheet_(); const m=attendanceHeaderMap_(sh);
+  Logger.log('Spreadsheet: '+SpreadsheetApp.openById(SPREADSHEET_ID).getName());
+  Logger.log('Tab: '+sh.getName());
+  Logger.log('No Registrasi column: '+m.reg);
+  Logger.log('Status Kehadiran column: '+m.status);
+  Logger.log('Last row: '+sh.getLastRow());
+}
