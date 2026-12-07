@@ -653,7 +653,8 @@
                 </div>
             </div>
 
-            <h1>✟ Jika Keluar Nomor, Pendaftaran Berhasil, Jika Tidak ada NOMOR, COBA ULANG LAGI SAMPAI ADA NOMOR! ✟</h1>
+            <h1 id="success-heading">✟ Konfirmasi Registrasi PD St. Anna Menteng ✟</h1>
+            <div id="registration-kind" style="margin:16px auto;padding:14px 18px;border-radius:12px;background:#e8f5e9;color:#205b2a;font-weight:700;line-height:1.6;">Pendaftaran berhasil.</div>
 
             <!-- Screenshot Notice -->
             <div class="screenshot-notice">
@@ -755,34 +756,35 @@
         // =====================================================
         // DATA PENDAFTARAN DARI index.html
         // =====================================================
-        const userData = JSON.parse(sessionStorage.getItem('userData') || '{}');
-
-        const queueNumber =
-            userData.nomor_registrasi ||
-            sessionStorage.getItem('nomor_registrasi') ||
-            '';
-
+        let userData = {};
+        try { userData = JSON.parse(sessionStorage.getItem('userData') || '{}'); } catch (e) { userData = {}; }
+        const queueNumber = String(userData.nomor_registrasi || sessionStorage.getItem('nomor_registrasi') || '').trim();
+        const registrationKind = document.getElementById('registration-kind');
         if (!userData.nama_lengkap || !queueNumber) {
-            document.getElementById('queue_number').textContent = '---';
-            setTimeout(() => {
-                window.location.href = 'index.html';
-            }, 3000);
+            document.getElementById('queue_number').textContent = 'Belum tersedia';
+            registrationKind.textContent = 'Data konfirmasi tidak ditemukan di browser ini. Silakan gunakan menu Cek Registrasi untuk mencari data Anda. Jangan mengirim pendaftaran baru sebelum memastikan status.';
+            registrationKind.style.background = '#fff3cd';
+            registrationKind.style.color = '#795500';
+            document.getElementById('wa-confirm-btn').style.display = 'none';
+            document.querySelector('.screenshot-notice').textContent = 'Nomor registrasi belum dapat ditampilkan. Silakan cek melalui tautan Cek Registrasi.';
         } else {
-            document.getElementById('nama_panggilan').textContent =
-                userData.nama_panggilan || '-';
-            document.getElementById('nama_lengkap').textContent =
-                userData.nama_lengkap || '-';
-            document.getElementById('tanggal_lahir').textContent =
-                userData.tanggal_lahir || 'Tidak diisi';
-            document.getElementById('nomor_hp').textContent =
-                userData.nomor_hp || '-';
-            document.getElementById('asal_paroki').textContent =
-                userData.asal_paroki || '-';
-
-            // Tampilkan nomor registrasi PERSIS seperti yang diberikan
-            // oleh Google Apps Script. Tidak dikurangi 1.
+            document.getElementById('nama_panggilan').textContent = userData.nama_panggilan || '-';
+            document.getElementById('nama_lengkap').textContent = userData.nama_lengkap || '-';
+            document.getElementById('tanggal_lahir').textContent = userData.tanggal_lahir || 'Tidak diisi';
+            document.getElementById('nomor_hp').textContent = userData.nomor_hp || '-';
+            document.getElementById('asal_paroki').textContent = userData.asal_paroki || '-';
             document.getElementById('queue_number').textContent = queueNumber;
-
+            if (userData.is_duplicate) {
+                registrationKind.textContent = 'NAMA ANDA SUDAH TERDAFTAR. Ini adalah nomor registrasi yang sudah dimiliki sebelumnya. Anda tidak perlu mendaftar ulang.';
+                registrationKind.style.background = '#fff3cd';
+                registrationKind.style.color = '#795500';
+                document.getElementById('success-heading').textContent = '✟ Data Registrasi Sudah Ada ✟';
+                document.querySelector('.queue-label').textContent = '✟ Nomor Registrasi Anda ✟';
+                document.querySelector('.screenshot-notice').textContent = 'Nama Anda sudah tercatat. Simpan nomor registrasi ini dan jangan melakukan pendaftaran ulang.';
+                document.querySelector('.wa-confirm-button').innerHTML = '<i class="fa-brands fa-whatsapp"></i> Kirim Konfirmasi Data ke WhatsApp';
+            } else {
+                registrationKind.textContent = 'PENDAFTARAN BERHASIL. Data Anda telah tercatat.';
+            }
             setupWhatsAppButton(queueNumber);
         }
 
@@ -800,7 +802,7 @@
             const adminWhatsApp = '628111928287';
 
             const message =
-`⚠️ *PENTING: Jangan mengubah data apapun kecuali ada kesalahan input*
+`${userData.is_duplicate ? 'ℹ️ *KONFIRMASI DATA REGISTRASI YANG SUDAH ADA*' : '⚠️ *PENTING: Jangan mengubah data apapun kecuali ada kesalahan input*'}
 
 *✨ PD Bulan Desember 2026 ✨*
 *Nomor Registrasi: ${queueNumber}*
