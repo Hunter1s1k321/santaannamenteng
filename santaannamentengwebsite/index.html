@@ -731,6 +731,16 @@
             }
         }
     </style>
+
+    <style>
+      /* Halaman pendaftaran dibuat langsung fokus ke formulir. Splash page tetap terpisah. */
+      body > .header, body > .mobile-menu, body > .mobile-menu-overlay { display:none !important; }
+      .main-container > section:not(#informasi-registrasi) { display:none !important; }
+      .main-container { padding-top: 24px !important; }
+      #informasi-registrasi { margin-top: 0 !important; }
+      #registration-form[style*="display: block"] { display:block !important; }
+    </style>
+
 </head>
 <body>
     <!-- Parallax Background -->
@@ -817,9 +827,6 @@
 
                 <div style="margin:28px auto 0; padding:24px 20px; max-width:700px; border:2px solid #d4a574; border-radius:18px; background:linear-gradient(135deg,rgba(139,90,43,.07),rgba(212,165,116,.16));">
                     <h3 style="color:#654321; font-size:24px; margin-bottom:10px;">PENDAFTARAN ONLINE</h3>
-                    <p style="color:#654321; line-height:1.7; margin-bottom:8px;">
-                        Kuota tersedia <strong>400 peserta</strong>.
-                    </p>
                     <p style="color:#8B1E1E; font-weight:800; font-size:clamp(17px,2.4vw,21px); margin-bottom:14px;">
                         Dibuka Senin, 7 Desember 2026 pukul 08.00 WIB
                     </p>
@@ -1239,6 +1246,7 @@
             const resultEl = document.getElementById('registration-result');
             const submitBtn = document.getElementById('registration-submit');
             const frame = document.getElementById('registration-result-frame');
+            const callbackName = '__pdRegistrationStatusCallback';
             if (!form) return;
 
             function showResult(message, kind) {
@@ -1296,24 +1304,29 @@
             }
 
             function checkBackendStatus() {
-                statusEl.textContent = 'Memeriksa ketersediaan kuota...';
-                const callbackName = '__pdRegistrationStatusCallback';
+                statusEl.textContent = 'Memeriksa status pendaftaran dan sisa kuota...';
                 window[callbackName] = function (data) {
                     if (!data || !data.success) {
                         form.style.display = 'none';
-                        statusEl.textContent = 'Pendaftaran belum dapat dibuka karena status layanan belum bisa diperiksa. Silakan coba muat ulang halaman.';
+                        statusEl.textContent = 'Status pendaftaran belum dapat diperiksa. Silakan muat ulang halaman.';
                         return;
                     }
 
+                    const total = Number(data.totalRows || 0);
+                    const quota = Number(data.maxQuota || 400);
+                    const remaining = Number(data.remaining != null ? data.remaining : Math.max(0, quota-total));
+                    const countText = 'Kuota tersisa ' + remaining + ' peserta.';
+
                     if (data.isOpen) {
-                        statusEl.textContent = 'Pendaftaran telah dibuka. Kuota tersedia 400 peserta.';
+                        statusEl.textContent = 'Pendaftaran telah dibuka. ' + countText;
                         form.style.display = 'block';
+                        form.querySelectorAll('input, button').forEach(el => el.disabled = false);
                         return;
                     }
 
                     form.style.display = 'none';
                     if (data.statusCode === 'QUOTA_FULL') {
-                        statusEl.textContent = 'Mohon maaf, kuota 400 peserta telah terpenuhi. Pendaftaran ditutup.';
+                        statusEl.textContent = 'Mohon maaf, kuota telah terpenuhi. Pendaftaran ditutup.';
                     } else if (data.statusCode === 'NOT_OPEN_YET') {
                         statusEl.textContent = 'Pendaftaran belum dibuka. Pendaftaran dimulai Senin, 7 Desember 2026 pukul 08.00 WIB.';
                     } else {
@@ -1325,17 +1338,21 @@
                 statusScript.src = scriptUrl + '?action=getTotalRows&callback=' + callbackName + '&_=' + Date.now();
                 statusScript.onerror = function () {
                     form.style.display = 'none';
-                    statusEl.textContent = 'Status pendaftaran belum dapat diperiksa. Silakan muat ulang halaman beberapa saat lagi.';
+                    statusEl.textContent = 'Status pendaftaran belum dapat diperiksa. Silakan muat ulang halaman.';
                 };
                 document.head.appendChild(statusScript);
             }
 
-            if (isOpeningTimeReached()) {
-                checkBackendStatus();
-            } else {
-                form.style.display = 'none';
-                statusEl.textContent = 'Pendaftaran belum dibuka. Pendaftaran dimulai Senin, 7 Desember 2026 pukul 08.00 WIB.';
+            // Periksa backend saat halaman dibuka dan ulangi berkala agar status/kuota selalu baru.
+            function refreshRegistrationStatus() {
+                if (isOpeningTimeReached()) checkBackendStatus();
+                else {
+                    form.style.display = 'none';
+                    statusEl.textContent = 'Pendaftaran belum dibuka. Pendaftaran dimulai Senin, 7 Desember 2026 pukul 08.00 WIB.';
+                }
             }
+            refreshRegistrationStatus();
+            window.setInterval(refreshRegistrationStatus, 30000);
 
             form.addEventListener('submit', function () {
                 document.getElementById('request_id').value = makeRequestId();
@@ -1403,33 +1420,7 @@
             });
         })();
 
-        // =====================================================
-        // MOBILE MENU
-        // =====================================================
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
-        const mobileMenuClose = document.getElementById('mobileMenuClose');
 
-        function openMobileMenu() {
-            mobileMenu.classList.add('active');
-            mobileMenuOverlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeMobileMenu() {
-            mobileMenu.classList.remove('active');
-            mobileMenuOverlay.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
-        if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMobileMenu);
-        if (mobileMenuOverlay) mobileMenuOverlay.addEventListener('click', closeMobileMenu);
-
-        document.querySelectorAll('.mobile-nav-link').forEach(link => {
-            link.addEventListener('click', () => setTimeout(closeMobileMenu, 300));
-        });
     </script>
 </body>
 </html>
