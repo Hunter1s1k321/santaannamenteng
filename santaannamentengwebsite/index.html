@@ -976,7 +976,7 @@
 
             <p class="pd-registration">
                 Pendaftaran online dibuka Senin, 7 Desember 2026 pukul 08.00 WIB.
-                Kuota tersedia untuk 400 peserta. Pastikan Anda mendaftar pada waktu pembukaan.
+                Kuota tersedia untuk 430 peserta. Pastikan Anda mendaftar pada waktu pembukaan.
             </p>
 
             <p>
@@ -1266,7 +1266,7 @@
                     return;
                 }
                 const count = Number(data.totalRows || 0);
-                const quota = Number(data.maxQuota || 400);
+                const quota = Number(data.maxQuota || 430);
                 if (data.isOpen) {
                     statusEl.textContent = 'Pendaftaran dibuka. ' + count + ' dari ' + quota + ' kuota telah terisi. Sisa ' + Math.max(0, quota-count) + ' tempat.';
                     return;
@@ -1275,7 +1275,7 @@
                 if (data.statusCode === 'NOT_OPEN_YET') {
                     statusEl.textContent = 'Pendaftaran belum dibuka. Pendaftaran dimulai Senin, 7 Desember 2026 pukul 08.00 WIB.';
                 } else if (data.statusCode === 'QUOTA_FULL') {
-                    statusEl.textContent = 'Mohon maaf, kuota 400 peserta telah terpenuhi. Pendaftaran ditutup.';
+                    statusEl.textContent = 'Mohon maaf, kuota 450 peserta telah terpenuhi. Pendaftaran ditutup.';
                 } else {
                     statusEl.textContent = 'Pendaftaran saat ini ditutup oleh panitia.';
                 }
@@ -1313,7 +1313,7 @@
                     }
 
                     const total = Number(data.totalRows || 0);
-                    const quota = Number(data.maxQuota || 400);
+                    const quota = Number(data.maxQuota || 430);
                     const remaining = Number(data.remaining != null ? data.remaining : Math.max(0, quota-total));
                     const countText = 'Kuota tersisa ' + remaining + ' peserta.';
 
