@@ -1363,56 +1363,53 @@
 
             window.addEventListener('message', function (event) {
                 if (!event.data || event.data.type !== 'PD_REGISTRATION_RESULT') return;
+                if (event.source !== frame.contentWindow) return;
                 let result;
                 try {
-                    result = typeof event.data.payload === 'string'
-                        ? JSON.parse(event.data.payload)
-                        : event.data.payload;
+                    result = typeof event.data.payload === 'string' ? JSON.parse(event.data.payload) : event.data.payload;
                 } catch (err) {
-                    showResult('Respons pendaftaran tidak dapat dibaca. Silakan cek status registrasi sebelum mencoba kembali.', 'error');
+                    showResult('Respons server tidak dapat dibaca. Jangan mengirim ulang dulu. Silakan cek registrasi Anda.', 'error');
                     submitBtn.disabled = false;
                     submitBtn.textContent = 'DAFTAR SEKARANG';
                     return;
                 }
-
-                if (result && result.success) {
+                const isDuplicate = result && result.code === 'DUPLICATE_NAME';
+                const isRegistered = result && result.success === true;
+                if (isRegistered || isDuplicate) {
                     const formData = new FormData(form);
                     const participant = {
-                        nama_panggilan: String(formData.get('nama_panggilan') || '').trim(),
-                        nama_lengkap: String(formData.get('nama_lengkap') || '').trim(),
-                        tanggal_lahir: String(formData.get('tanggal_lahir') || '').trim(),
-                        nomor_hp: String(formData.get('nomor_hp') || '').trim(),
-                        asal_paroki: String(formData.get('asal_paroki') || '').trim(),
-                        nomor_registrasi: String(result.nomor_registrasi || '').trim()
+                        nama_panggilan: String((isDuplicate ? result.nama_panggilan : formData.get('nama_panggilan')) || '').trim(),
+                        nama_lengkap: String((result.nama_lengkap || formData.get('nama_lengkap')) || '').trim(),
+                        tanggal_lahir: String((result.tanggal_lahir || formData.get('tanggal_lahir')) || '').trim(),
+                        nomor_hp: String((result.nomor_hp || formData.get('nomor_hp')) || '').trim(),
+                        asal_paroki: String((result.asal_paroki || formData.get('asal_paroki')) || '').trim(),
+                        nomor_registrasi: String(result.nomor_registrasi || '').trim(),
+                        is_duplicate: isDuplicate
                     };
-
                     if (!participant.nomor_registrasi) {
-                        showResult('Pendaftaran sudah diproses, tetapi nomor registrasi belum terbaca. Mohon cek registrasi sebelum mengirim ulang.', 'error');
+                        showResult('Server sudah menerima permintaan, tetapi nomor registrasi belum terbaca. Jangan mendaftar ulang dulu. Gunakan menu Cek Registrasi.', 'error');
                         submitBtn.disabled = false;
                         submitBtn.textContent = 'CEK STATUS REGISTRASI';
                         return;
                     }
-
                     try {
                         sessionStorage.setItem('userData', JSON.stringify(participant));
                         sessionStorage.setItem('nomor_registrasi', participant.nomor_registrasi);
                     } catch (storageError) {
-                        showResult('Pendaftaran berhasil dengan nomor ' + participant.nomor_registrasi + ', tetapi browser tidak dapat menyimpan data untuk halaman konfirmasi. Mohon simpan nomor ini.', 'success');
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = 'PENDAFTARAN BERHASIL';
+                        showResult((isDuplicate ? 'Nama sudah terdaftar' : 'Pendaftaran berhasil') + ' dengan nomor ' + participant.nomor_registrasi + '. Simpan nomor ini; browser tidak dapat menyimpan halaman konfirmasi.', 'success');
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'NOMOR REGISTRASI DITEMUKAN';
                         return;
                     }
-
-                    showResult('Pendaftaran berhasil! Nomor registrasi Anda: ' + participant.nomor_registrasi + '. Mengarahkan ke halaman konfirmasi...', 'success');
+                    showResult((isDuplicate ? 'Nama sudah terdaftar. Nomor registrasi lama Anda: ' : 'Pendaftaran berhasil! Nomor registrasi Anda: ') + participant.nomor_registrasi + '. Mengarahkan ke halaman konfirmasi...', 'success');
                     submitBtn.disabled = true;
-                    submitBtn.textContent = 'PENDAFTARAN BERHASIL';
-                    statusEl.textContent = 'Pendaftaran Anda telah tercatat. Terima kasih.';
+                    submitBtn.textContent = 'NOMOR REGISTRASI DITEMUKAN';
+                    statusEl.textContent = isDuplicate ? 'Data Anda sudah terdaftar sebelumnya.' : 'Pendaftaran Anda telah tercatat. Terima kasih.';
                     setTimeout(() => { window.location.href = 'success.html'; }, 700);
                 } else {
                     showResult((result && result.message) || 'Pendaftaran belum berhasil. Silakan periksa data Anda.', 'error');
                     submitBtn.disabled = false;
                     submitBtn.textContent = 'DAFTAR SEKARANG';
-                    // Refresh status after a rejected submission, e.g. quota just became full.
                     const refresh = document.createElement('script');
                     refresh.src = scriptUrl + '?action=getTotalRows&callback=' + callbackName + '&_=' + Date.now();
                     document.head.appendChild(refresh);
