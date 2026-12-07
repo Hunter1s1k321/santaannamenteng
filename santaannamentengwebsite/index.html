@@ -1267,7 +1267,7 @@
                 if (data.statusCode === 'NOT_OPEN_YET') {
                     statusEl.textContent = 'Pendaftaran belum dibuka. Pendaftaran dimulai Senin, 7 Desember 2026 pukul 08.00 WIB.';
                 } else if (data.statusCode === 'QUOTA_FULL') {
-                    statusEl.textContent = 'Mohon maaf, kuota 430 peserta telah terpenuhi. Pendaftaran ditutup.';
+                    statusEl.textContent = 'Mohon maaf, kuota 400 peserta telah terpenuhi. Pendaftaran ditutup.';
                 } else {
                     statusEl.textContent = 'Pendaftaran saat ini ditutup oleh panitia.';
                 }
@@ -1313,7 +1313,7 @@
 
                     form.style.display = 'none';
                     if (data.statusCode === 'QUOTA_FULL') {
-                        statusEl.textContent = 'Mohon maaf, kuota 430 peserta telah terpenuhi. Pendaftaran ditutup.';
+                        statusEl.textContent = 'Mohon maaf, kuota 400 peserta telah terpenuhi. Pendaftaran ditutup.';
                     } else if (data.statusCode === 'NOT_OPEN_YET') {
                         statusEl.textContent = 'Pendaftaran belum dibuka. Pendaftaran dimulai Senin, 7 Desember 2026 pukul 08.00 WIB.';
                     } else {
@@ -1359,10 +1359,38 @@
                 }
 
                 if (result && result.success) {
-                    showResult('Pendaftaran berhasil! Nomor registrasi Anda: ' + result.nomor_registrasi + '. Silakan simpan nomor ini.', 'success');
-                    form.reset();
+                    const formData = new FormData(form);
+                    const participant = {
+                        nama_panggilan: String(formData.get('nama_panggilan') || '').trim(),
+                        nama_lengkap: String(formData.get('nama_lengkap') || '').trim(),
+                        tanggal_lahir: String(formData.get('tanggal_lahir') || '').trim(),
+                        nomor_hp: String(formData.get('nomor_hp') || '').trim(),
+                        asal_paroki: String(formData.get('asal_paroki') || '').trim(),
+                        nomor_registrasi: String(result.nomor_registrasi || '').trim()
+                    };
+
+                    if (!participant.nomor_registrasi) {
+                        showResult('Pendaftaran sudah diproses, tetapi nomor registrasi belum terbaca. Mohon cek registrasi sebelum mengirim ulang.', 'error');
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'CEK STATUS REGISTRASI';
+                        return;
+                    }
+
+                    try {
+                        sessionStorage.setItem('userData', JSON.stringify(participant));
+                        sessionStorage.setItem('nomor_registrasi', participant.nomor_registrasi);
+                    } catch (storageError) {
+                        showResult('Pendaftaran berhasil dengan nomor ' + participant.nomor_registrasi + ', tetapi browser tidak dapat menyimpan data untuk halaman konfirmasi. Mohon simpan nomor ini.', 'success');
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'PENDAFTARAN BERHASIL';
+                        return;
+                    }
+
+                    showResult('Pendaftaran berhasil! Nomor registrasi Anda: ' + participant.nomor_registrasi + '. Mengarahkan ke halaman konfirmasi...', 'success');
+                    submitBtn.disabled = true;
                     submitBtn.textContent = 'PENDAFTARAN BERHASIL';
                     statusEl.textContent = 'Pendaftaran Anda telah tercatat. Terima kasih.';
+                    setTimeout(() => { window.location.href = 'success.html'; }, 700);
                 } else {
                     showResult((result && result.message) || 'Pendaftaran belum berhasil. Silakan periksa data Anda.', 'error');
                     submitBtn.disabled = false;
