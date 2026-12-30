@@ -32,6 +32,11 @@
         .status-card h3 { font-family: Georgia, serif; color: #654321; font-size: 26px; margin-bottom: 10px; }
         .status-card p { color: #555; line-height: 1.7; margin-bottom: 12px; }
         .status-badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 1px; margin-bottom: 12px; background: #efe1ce; color: #654321; }
+        .last-reg-banner { display: none; max-width: 680px; margin: 0 auto 20px; padding: 16px 18px; border-radius: 14px; background: #fff8e7; border: 1px solid #e0b84c; color: #654321; }
+        .last-reg-text { font-weight: 700; margin-bottom: 10px; line-height: 1.5; }
+        .last-reg-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-banner-primary { padding: 9px 16px; border-radius: 8px; background: #654321; color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; }
+        .btn-banner-secondary { padding: 9px 16px; border-radius: 8px; background: #fff; color: #654321; border: 1px solid #c9a25d; font-size: 13px; font-weight: 700; cursor: pointer; }
         .form-grid { display: grid; gap: 20px; max-width: 680px; margin: 0 auto; }
         .form-group label { display: block; font-size: 13px; font-weight: 700; color: #654321; margin-bottom: 6px; text-transform: uppercase; }
         .form-group input { width: 100%; padding: 15px 18px; font-size: 16px; border: 2px solid #dcdcdc; border-radius: 12px; }
@@ -101,6 +106,15 @@
                 <a href="https://script.google.com/macros/s/AKfycbzAAcRO2GcWTNhwuEO5ENE0t_iE9SPTHbaqdVoAcvaVlZMwRM0R64wE1sXelfWnkyO9/exec?umat=1" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;padding:12px 22px;border-radius:999px;background:#76512f;color:#fff;text-decoration:none;font-weight:700;">Cek Status Pendaftaran</a>
             </div>
 
+            <!-- Banner Info Pendaftaran Terakhir (localStorage, maks 24 jam) -->
+            <div id="last-reg-banner" class="last-reg-banner">
+                <div id="last-reg-text" class="last-reg-text"></div>
+                <div class="last-reg-actions">
+                    <a href="success.html" class="btn-banner-primary">Lihat Nomor</a>
+                    <button type="button" id="clear-last-reg-btn" class="btn-banner-secondary">Daftarkan Orang Lain</button>
+                </div>
+            </div>
+
             <!-- 3. Form Aktif -->
             <form id="registration-form" class="form-grid" style="display:none;" method="POST" target="reg-iframe">
                 <p id="quota-info" style="text-align:center;color:#654321;font-weight:600;"></p>
@@ -143,6 +157,8 @@
 
     <script>
         const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzAAcRO2GcWTNhwuEO5ENE0t_iE9SPTHbaqdVoAcvaVlZMwRM0R64wE1sXelfWnkyO9/exec';
+        const LAST_REG_KEY = 'pd_last_reg_2027_01';
+        const REG_PERIOD = '2027-01';
 
         // Mobile menu
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -206,93 +222,14 @@
             document.body.appendChild(s);
         }
 
-        function goToSuccess(payload) {
-            if (finished) return;
-            finished = true;
-            clearTimeout(pollTimer);
+        function showLastRegistrationBanner() {
+            try {
+                const raw = localStorage.getItem(LAST_REG_KEY);
+                if (!raw) return;
+                const last = JSON.parse(raw);
+                const maxAgeMs = 24 * 60 * 60 * 1000;
+                if (!last || last.period !== REG_PERIOD || !last.nomor_registrasi || (Date.now() - (last.saved_at || 0)) > maxAgeMs) return;
 
-            const saved = {
-                nomor_registrasi: String(payload.nomor_registrasi || '').trim(),
-                is_duplicate: Boolean(payload.is_duplicate || payload.code === 'DUPLICATE_REGISTRATION'),
-                nama_panggilan: payload.nama_panggilan || lastFormValues.nama_panggilan || '',
-                nama_lengkap: payload.nama_lengkap || lastFormValues.nama_lengkap || '',
-                tanggal_lahir: lastFormValues.tanggal_lahir || '',
-                nomor_hp: payload.nomor_hp || lastFormValues.nomor_hp || '',
-                asal_paroki: payload.asal_paroki || lastFormValues.asal_paroki || ''
-            };
-            sessionStorage.setItem('userData', JSON.stringify(saved));
-            sessionStorage.setItem('nomor_registrasi', saved.nomor_registrasi);
-            window.location.href = 'success.html';
-        }
-
-        function handleResult(payload) {
-            if (!payload || finished) return;
-            if (payload.nomor_registrasi) {
-                goToSuccess(payload);
-                return;
-            }
-            finished = true;
-            clearTimeout(pollTimer);
-            document.getElementById('reg-loading').classList.remove('show');
-            document.getElementById('submit-btn').disabled = false;
-            const msg = document.getElementById('reg-message');
-            msg.className = 'message error';
-            msg.textContent = payload.message || 'Pendaftaran tidak dapat diproses.';
-            if (payload.code === 'BELUM_DIBUKA' || payload.code === 'KUOTA_PENUH' || payload.code === 'PENDAFTARAN_DITUTUP') {
-                fetchStatus();
-            }
-        }
-
-        window.addEventListener('message', (event) => {
-            const data = event.data;
-            if (data && data.type === 'PD_REGISTRATION_RESULT') {
-                handleResult(data.payload);
-            }
-        });
-
-        const form = document.getElementById('registration-form');
-        form.action = APPS_SCRIPT_URL;
-
-        form.addEventListener('submit', () => {
-            finished = false;
-            clearTimeout(pollTimer);
-            activeRequestId = 'REQ-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-            document.getElementById('request_id').value = activeRequestId;
-            lastFormValues = Object.fromEntries(new FormData(form).entries());
-
-            document.getElementById('submit-btn').disabled = true;
-            document.getElementById('reg-loading').classList.add('show');
-            const msg = document.getElementById('reg-message');
-            msg.className = 'message';
-            msg.textContent = '';
-
-            let attempts = 0;
-            const poll = () => {
-                if (finished) return;
-                attempts++;
-                const cb = 'pdPoll_' + Date.now() + '_' + attempts;
-                window[cb] = (res) => {
-                    delete window[cb];
-                    if (finished) return;
-                    if (res && res.found && res.result) {
-                        handleResult(res.result);
-                    } else if (attempts < 10) {
-                        pollTimer = setTimeout(poll, 2000);
-                    } else {
-                        document.getElementById('reg-loading').classList.remove('show');
-                        document.getElementById('submit-btn').disabled = false;
-                        msg.className = 'message error';
-                        msg.textContent = 'Server sedang sibuk. Silakan cek status pendaftaran sebelum mencoba lagi.';
-                    }
-                };
-                const s = document.createElement('script');
-                s.src = `${APPS_SCRIPT_URL}?action=getRegistrationResult&request_id=${encodeURIComponent(activeRequestId)}&callback=${cb}&_=${Date.now()}`;
-                document.body.appendChild(s);
-            };
-            pollTimer = setTimeout(poll, 3500);
-        });
-
-        fetchStatus();
-    </script>
-</body>
-</html>
+                const banner = document.getElementById('last-reg-banner');
+                const textEl = document.getElementById('last-reg-text');
+                textEl
