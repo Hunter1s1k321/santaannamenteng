@@ -3,233 +3,1115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PD St. Anna Menteng | Registrasi</title>
+    <title>PD St. Anna Menteng | Beranda</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-        body { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; background: #1a1a1a; color: #333; overflow-x: hidden; }
-        .parallax-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: url('./assets/splashscreen.JPG'); background-size: cover; background-position: center; z-index: -1; }
-        .parallax-bg::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(101, 67, 33, 0.72) 0%, rgba(139, 90, 43, 0.72) 50%, rgba(101, 67, 33, 0.72) 100%); }
-        .header { background: rgba(255,255,255,0.96); backdrop-filter: blur(20px); box-shadow: 0 2px 20px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; padding: 12px 0; border-bottom: 2px solid rgba(139,90,43,0.1); }
-        .header-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-        .header-brand { display: flex; align-items: center; gap: 12px; }
-        .header-logo { width: 45px; height: 45px; object-fit: cover; border-radius: 8px; }
-        .header h1 { font-size: 20px; color: #654321; font-weight: 700; }
-        .header .subtitle { font-size: 12px; color: #8B5A2B; }
-        .header-nav { display: flex; gap: 8px; align-items: center; }
-        .nav-link { padding: 8px 18px; font-size: 14px; font-weight: 600; color: #654321; text-decoration: none; border-radius: 8px; }
-        .nav-link.contact-btn { background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%); color: #fff; }
-        .mobile-menu-btn { display: none; background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%); border: none; color: #fff; font-size: 24px; width: 44px; height: 44px; border-radius: 10px; cursor: pointer; align-items: center; justify-content: center; }
-        .mobile-menu { position: fixed; top: 0; right: -100%; width: 100%; max-width: 320px; height: 100vh; background: #fff; z-index: 1000; transition: right .3s ease; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
-        .mobile-menu.active { right: 0; }
-        .mobile-menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 999; display: none; }
-        .mobile-menu-overlay.active { display: block; }
-        .mobile-nav-link { padding: 14px 16px; color: #654321; text-decoration: none; font-weight: 600; border-radius: 10px; background: #f8f3eb; }
-        .main-container { max-width: 1000px; margin: 0 auto; padding: 36px 18px; }
-        section { background: rgba(255,255,255,0.98); border-radius: 24px; padding: 48px 36px; margin-bottom: 32px; box-shadow: 0 12px 45px rgba(0,0,0,0.18); }
-        .section-title { font-size: 30px; color: #654321; font-weight: 700; text-align: center; margin-bottom: 28px; }
-        .status-card { max-width: 720px; margin: 0 auto; padding: 32px 24px; border-radius: 18px; border: 1px solid #dfc49f; background: linear-gradient(145deg, #fffdf9, #f8efe4); text-align: center; }
-        .status-card h3 { font-family: Georgia, serif; color: #654321; font-size: 26px; margin-bottom: 10px; }
-        .status-card p { color: #555; line-height: 1.7; margin-bottom: 12px; }
-        .status-badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 1px; margin-bottom: 12px; background: #efe1ce; color: #654321; }
-        .last-reg-banner { display: none; max-width: 680px; margin: 0 auto 20px; padding: 16px 18px; border-radius: 14px; background: #fff8e7; border: 1px solid #e0b84c; color: #654321; }
-        .last-reg-text { font-weight: 700; margin-bottom: 10px; line-height: 1.5; }
-        .last-reg-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn-banner-primary { padding: 9px 16px; border-radius: 8px; background: #654321; color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; }
-        .btn-banner-secondary { padding: 9px 16px; border-radius: 8px; background: #fff; color: #654321; border: 1px solid #c9a25d; font-size: 13px; font-weight: 700; cursor: pointer; }
-        .form-grid { display: grid; gap: 20px; max-width: 680px; margin: 0 auto; }
-        .form-group label { display: block; font-size: 13px; font-weight: 700; color: #654321; margin-bottom: 6px; text-transform: uppercase; }
-        .form-group input { width: 100%; padding: 15px 18px; font-size: 16px; border: 2px solid #dcdcdc; border-radius: 12px; }
-        .form-group input:focus { outline: none; border-color: #8B5A2B; }
-        .submit-btn { width: 100%; padding: 17px 28px; font-size: 16px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%); border: none; border-radius: 12px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
-        .submit-btn:disabled { background: #bbb; cursor: not-allowed; }
-        .loading { display: none; text-align: center; margin-top: 14px; color: #8B5A2B; font-weight: 600; }
-        .loading.show { display: block; }
-        .loading-spinner { display: inline-block; width: 18px; height: 18px; border: 3px solid rgba(139,90,43,0.25); border-top-color: #8B5A2B; border-radius: 50%; animation: spin .8s linear infinite; vertical-align: middle; margin-right: 8px; }
-        @keyframes spin { to { transform: rotate(360deg); } }
-        .message { display: none; margin-top: 16px; padding: 14px 18px; border-radius: 12px; text-align: center; font-weight: 600; }
-        .message.error { display: block; background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
-        .footer { background: rgba(255,255,255,0.98); padding: 32px 20px; text-align: center; color: #654321; }
-        @media (max-width: 768px) {
-            .header-nav { display: none; }
-            .mobile-menu-btn { display: flex; }
-            section { padding: 32px 20px; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: #1a1a1a;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Parallax Background */
+        .parallax-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('./assets/splashscreen.JPG');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            z-index: -1;
+        }
+
+        .parallax-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(101, 67, 33, 0.7) 0%,
+                rgba(139, 90, 43, 0.7) 50%,
+                rgba(101, 67, 33, 0.7) 100%
+            );
+        }
+
+        /* Modern Header */
+        .header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 248, 248, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 0;
+            animation: slideDown 0.8s ease-out;
+            border-bottom: 2px solid rgba(139, 90, 43, 0.1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-cross {
+            font-size: 24px;
+            color: #8B5A2B;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            color: #654321;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+        }
+
+        .header .subtitle {
+            font-size: 12px;
+            color: #8B5A2B;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-link {
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #654321;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-link:hover {
+            color: white;
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+        }
+
+        .nav-link.contact-btn {
+            background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(139, 90, 43, 0.3);
+        }
+
+        .nav-link.contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(139, 90, 43, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%);
+            border: none;
+            color: white;
+            font-size: 28px;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(139, 90, 43, 0.3);
+            transition: all 0.3s ease;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(139, 90, 43, 0.5);
+        }
+
+        .mobile-menu-btn:active {
+            transform: scale(0.95);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 350px;
+            height: 100vh;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(248, 243, 235, 0.98));
+            backdrop-filter: blur(30px);
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(212, 165, 116, 0.3);
+        }
+
+        .mobile-menu-logo {
+            font-size: 24px;
+            color: #654321;
+            font-weight: 700;
+        }
+
+        .mobile-menu-close {
+            background: none;
+            border: none;
+            font-size: 32px;
+            color: #654321;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-close:hover {
+            background: rgba(139, 90, 43, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .mobile-nav-link {
+            padding: 18px 20px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #654321;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid transparent;
+        }
+
+        .mobile-nav-link:hover {
+            background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%);
+            color: white;
+            transform: translateX(10px);
+            border-color: rgba(212, 165, 116, 0.5);
+        }
+
+        .mobile-nav-link.active {
+            background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%);
+            color: white;
+            border-color: #d4a574;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Modern Section Styling */
+        section {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 60px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 60px rgba(0, 0, 0, 0.15);
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section:nth-child(1) { animation-delay: 0.1s; }
+        section:nth-child(2) { animation-delay: 0.2s; }
+        section:nth-child(3) { animation-delay: 0.3s; }
+
+        .section-title {
+            font-size: 32px;
+            color: #654321;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #8B5A2B, #d4a574, #8B5A2B);
+            border-radius: 2px;
+        }
+
+        /* Modern Form */
+        .form-grid {
+            display: grid;
+            gap: 24px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #654321;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group label .optional {
+            color: #999;
+            text-transform: none;
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            background: #fff;
+            color: #333;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #8B5A2B;
+            box-shadow: 0 0 0 4px rgba(139, 90, 43, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group input::placeholder {
+            color: #aaa;
+        }
+
+        /* Modern Button */
+        .submit-btn {
+            width: 100%;
+            padding: 18px 32px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+            background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(139, 90, 43, 0.3);
+            margin-top: 12px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 90, 43, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 16px;
+            color: #8B5A2B;
+            font-weight: 600;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(139, 90, 43, 0.3);
+            border-top-color: #8B5A2B;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Message */
+        .message {
+            margin-top: 20px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+            display: block;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+            display: block;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 500px 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .about-image img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text h2 {
+            font-size: 28px;
+            color: #654321;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .about-text strong {
+            color: #8B5A2B;
+        }
+
+        /* YouTube Section */
+        .youtube-intro {
+            text-align: center;
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .video-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(139, 90, 43, 0.25);
+            border-color: #d4a574;
+        }
+
+        .video-thumbnail {
+            position: relative;
+            padding-bottom: 56.25%;
+            background: #000;
+        }
+
+        .video-thumbnail iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info {
+            padding: 24px;
+        }
+
+        .video-info h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #654321;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .video-info p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .channel-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            padding: 16px 32px;
+            background: #FF0000;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .channel-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.5);
+            background: #cc0000;
+        }
+
+        .youtube-cta {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 40px 20px;
+            text-align: center;
+            color: #654321;
+            margin-top: 40px;
+        }
+
+        .footer-cross {
+            font-size: 32px;
+            color: #8B5A2B;
+            margin-bottom: 12px;
+        }
+
+        .footer p {
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                max-width: 100%;
+                margin: 0 auto;
+            }
+
+            section {
+                padding: 40px 25px;
+                border-radius: 20px;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .header-nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .header h1 {
+                font-size: 16px;
+            }
+
+            .header .subtitle {
+                font-size: 10px;
+            }
+
+            .header-logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .main-container {
+                padding: 30px 15px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .section-title {
+                font-size: 22px;
+            }
+
+            section {
+                padding: 30px 20px;
+                border-radius: 16px;
+            }
+
+            .form-group label {
+                font-size: 14px;
+            }
+
+            .form-group input,
+            .form-group select {
+                font-size: 15px;
+                padding: 12px 16px;
+            }
+
+            .submit-btn {
+                padding: 14px 30px;
+                font-size: 16px;
+            }
+
+            .youtube-intro {
+                font-size: 15px;
+            }
         }
     </style>
+
+    <style>
+      .advent-visual{position:relative;max-width:900px;margin:28px auto 30px;border-radius:22px;overflow:hidden;box-shadow:0 14px 38px rgba(55,25,45,.22);background:#281329}
+      .advent-visual img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover}
+      .advent-caption{position:absolute;left:0;bottom:0;width:100%;padding:24px 22px 20px;text-align:left;color:#fff;background:linear-gradient(90deg,rgba(35,15,34,.92),rgba(35,15,34,.55),rgba(35,15,34,.08))}
+      .advent-caption span{display:block;color:#f1d6a7;font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:7px}
+      .advent-caption strong{display:block;font-family:Georgia,serif;font-size:clamp(19px,3vw,29px);line-height:1.25;max-width:560px;text-shadow:0 2px 8px #241323}
+      .advent-caption small{display:block;margin-top:8px;font-size:13px;color:#f7e9d6}
+      .registration-closed-card{max-width:780px;margin:28px auto 0;padding:30px 26px;border:1px solid #dfc49f;border-radius:20px;background:linear-gradient(145deg,#fffdf9,#f8efe4);box-shadow:0 10px 28px rgba(101,67,33,.12);text-align:center}
+      .closed-icon{font-size:34px;color:#8b5a2b;margin-bottom:8px}
+      .closed-eyebrow{font-size:12px;font-weight:900;letter-spacing:2px;color:#9a3030;margin-bottom:9px}
+      .registration-closed-card h3{font-family:Georgia,serif;color:#654321;font-size:clamp(23px,3vw,30px);margin-bottom:10px}
+      .closed-lead{color:#8b1e1e;font-weight:800;font-size:17px;margin-bottom:20px}
+      .closed-message{text-align:left;color:#555;font-size:15px;line-height:1.8;max-width:680px;margin:0 auto}
+      .closed-message p{margin:0 0 12px}
+      .status-check-wrap{max-width:680px;margin:22px auto;padding:20px 18px;border:1px solid #dfc49f;border-radius:15px;background:#fff;text-align:center}
+      .status-check-wrap p{margin:0 0 14px;color:#555;line-height:1.7;font-size:15px}
+      .status-check-button{display:inline-block;padding:13px 24px;border-radius:999px;background:#76512f;color:#fff!important;text-decoration:none;font-weight:700;box-shadow:0 5px 14px rgba(101,67,33,.18);transition:background .2s}
+      .status-check-button:hover{background:#56391f}
+      .status-warning{margin-top:14px!important;color:#8a3b2f!important;font-weight:700}
+      .year-end-blessing{margin:22px auto 0;padding:22px 20px;border-radius:15px;background:linear-gradient(135deg,#f2e6d8,#fffaf3);border:1px solid #dfc49f;color:#654321;max-width:680px}
+      .blessing-cross{font-size:25px;color:#8b5a2b}
+      .year-end-blessing h4{font-family:Georgia,serif;font-size:clamp(19px,2.5vw,24px);line-height:1.35;margin:8px 0 12px;color:#654321}
+      .year-end-blessing p{font-size:15px;line-height:1.75;margin:8px 0}
+      .blessing-signoff{font-weight:800;color:#8b5a2b}
+      @media(max-width:640px){.advent-visual{margin:20px auto;border-radius:15px}.advent-caption{padding:14px 14px 12px}.advent-caption span{font-size:10px}.advent-caption small{font-size:11px}.registration-closed-card{padding:24px 17px}.closed-message{text-align:left;font-size:14px}}
+    </style>
+
 </head>
 <body>
+    <!-- Parallax Background -->
     <div class="parallax-bg"></div>
 
+    <!-- Header -->
     <header class="header">
         <div class="header-content">
             <div class="header-brand">
-                <img src="./assets/logobackground.jpeg" alt="Logo PD Santa Anna Menteng" class="header-logo" onerror="this.style.display='none'">
-                <div>
+                <img src="./assets/logobackground.jpeg" alt="Logo PD Santa Anna Menteng" class="header-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                <div class="header-cross" style="display:none">†</div>
+                <div class="header-text">
                     <h1>PD Santa Anna Menteng</h1>
                     <p class="subtitle">Bersama dalam Iman, Tumbuh dalam Kasih</p>
                 </div>
             </div>
             <nav class="header-nav">
-                <a href="splash.html" class="nav-link">Splash</a>
-                <a href="index.html" class="nav-link">Registrasi</a>
-                <a href="contact.html" class="nav-link contact-btn">Hubungi Kami</a>
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="contact.html" class="nav-link contact-btn">✉ Hubungi Kami</a>
             </nav>
             <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
         </div>
     </header>
 
+    <!-- Mobile Menu -->
     <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
     <div class="mobile-menu" id="mobileMenu">
-        <button id="mobileMenuClose" style="align-self:flex-end;background:none;border:none;font-size:28px;color:#654321;cursor:pointer;">×</button>
-        <a href="splash.html" class="mobile-nav-link">Splash</a>
-        <a href="index.html" class="mobile-nav-link">Registrasi</a>
-        <a href="contact.html" class="mobile-nav-link">Hubungi Kami</a>
+        <div class="mobile-menu-header">
+            <div class="mobile-menu-logo">✟ Menu</div>
+            <button class="mobile-menu-close" id="mobileMenuClose">×</button>
+        </div>
+        <nav class="mobile-nav-links">
+            <a href="index.html" class="mobile-nav-link active">
+                <i class="fa-solid fa-house"></i> Beranda
+            </a>
+            <a href="about.html" class="mobile-nav-link">
+                <i class="fa-solid fa-users"></i> About Us
+            </a>
+            <a href="contact.html" class="mobile-nav-link">
+                <i class="fa-solid fa-envelope"></i> Hubungi Kami
+            </a>
+        </nav>
     </div>
 
     <div class="main-container">
-        <section>
-            <h2 class="section-title">✟ Registrasi PD Santa Anna Menteng ✟</h2>
+        <section id="informasi-registrasi" aria-labelledby="registration-title">
+            <div style="max-width:900px; margin:0 auto; text-align:center;">
+                <div class="advent-visual" style="margin-bottom:28px;">
+                    <img src="./assets/advent-church.jpg" alt="Suasana gereja Katolik dalam masa Adven" loading="lazy">
+                    <div class="advent-caption">
+                        <span>✝ MASA ADVEN ✝</span>
+                        <strong>Mempersiapkan Hati, Menyambut Sang Juru Selamat</strong>
+                        <small>Dalam doa, pengharapan, dan kasih Kristus</small>
+                    </div>
+                </div>
 
-            <!-- 1. Belum Buka -->
-            <div id="state-not-open" class="status-card" style="display:none;">
-                <div class="status-badge">BELUM DIBUKA</div>
-                <h3>Pendaftaran Belum Dibuka</h3>
-                <p id="open-schedule-text">Pendaftaran akan dibuka sesuai jadwal panitia.</p>
-                <p style="font-size:14px;color:#777;">Silakan kembali saat waktu pendaftaran telah tiba.</p>
-            </div>
-
-            <!-- 2. Penuh / Ditutup -->
-            <div id="state-closed" class="status-card" style="display:none;">
-                <div class="status-badge" style="background:#fde2e1;color:#8b1e1e;">DITUTUP / PENUH</div>
-                <h3 id="closed-title">Pendaftaran Ditutup</h3>
-                <p id="closed-desc">Kuota pendaftaran sudah terpenuhi atau pendaftaran sedang ditutup oleh panitia.</p>
-                <a href="https://script.google.com/macros/s/AKfycbzAAcRO2GcWTNhwuEO5ENE0t_iE9SPTHbaqdVoAcvaVlZMwRM0R64wE1sXelfWnkyO9/exec?umat=1" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;padding:12px 22px;border-radius:999px;background:#76512f;color:#fff;text-decoration:none;font-weight:700;">Cek Status Pendaftaran</a>
-            </div>
-
-            <!-- Banner Info Pendaftaran Terakhir (localStorage, maks 24 jam) -->
-            <div id="last-reg-banner" class="last-reg-banner">
-                <div id="last-reg-text" class="last-reg-text"></div>
-                <div class="last-reg-actions">
-                    <a href="success.html" class="btn-banner-primary">Lihat Nomor</a>
-                    <button type="button" id="clear-last-reg-btn" class="btn-banner-secondary">Daftarkan Orang Lain</button>
+                <div class="registration-closed-card" role="status" aria-live="polite">
+                    <div class="closed-icon" aria-hidden="true">✝</div>
+                    <p class="closed-eyebrow">PENDAFTARAN TELAH DITUTUP</p>
+                    <h3>Terima Kasih atas Antusiasme Anda</h3>
+                    <p class="closed-lead">Pendaftaran telah ditutup. Mohon tidak datang tanpa nomor registrasi.</p>
+                    <div class="closed-message">
+                        <p>Shalom, Bapak/Ibu dan Saudara/i terkasih.</p>
+                        <p>Terima kasih atas antusiasme dan respons luar biasa dalam pendaftaran PD St. Anna Menteng. Kami sungguh bersyukur atas begitu besarnya kerinduan umat untuk hadir dan bersekutu bersama.</p>
+                        <p>Kami juga memohon maaf atas kendala yang terjadi selama proses pendaftaran. Lonjakan trafik yang sangat tinggi dalam waktu bersamaan menyebabkan server mengalami gangguan, sehingga sebagian umat mengalami kesulitan mengakses maupun menyelesaikan proses registrasi.</p>
+                        <p>Kami memahami ketidaknyamanan yang terjadi dan mohon pengertian atas situasi ini. Terima kasih atas kesabaran, pengertian, dan dukungan Bapak/Ibu semua.</p>
+                    </div>
+                    <div class="status-check-wrap">
+                        <p>Silakan cek status pendaftaran dan nomor registrasi melalui tombol berikut.</p>
+                        <a class="status-check-button" href="https://script.google.com/macros/s/AKfycbzAAcRO2GcWTNhwuEO5ENE0t_iE9SPTHbaqdVoAcvaVlZMwRM0R64wE1sXelfWnkyO9/exec?umat=1" target="_blank" rel="noopener noreferrer">🔎 Cek Status Pendaftaran</a>
+                        <p class="status-warning">PENTING: Umat yang tidak memiliki nomor registrasi resmi, mohon tidak datang dan tidak memaksakan diri untuk hadir. Kehadiran hanya diperuntukkan bagi umat yang telah memiliki nomor registrasi.</p>
+                        <p>Terima kasih atas pengertian dan kerja samanya. Sampai jumpa tahun depan. Tuhan memberkati. 🙏</p>
+                    </div>
+                    <div class="year-end-blessing">
+                        <span class="blessing-cross">✟</span>
+                        <h4>Sampai Jumpa Tahun Depan</h4>
+                        <p>Mari kita tutup pertemuan tahun ini dengan manis.</p>
+                        <p><strong>Sampai bertemu tahun depan, dengan berkat yang baru, harapan yang baru, dan semangat kasih yang selalu diperbarui dalam Kristus.</strong></p>
+                        <p class="blessing-signoff">Tuhan memberkati kita semua. ✨</p>
+                    </div>
                 </div>
             </div>
-
-            <!-- 3. Form Aktif -->
-            <form id="registration-form" class="form-grid" style="display:none;" method="POST" target="reg-iframe">
-                <p id="quota-info" style="text-align:center;color:#654321;font-weight:600;"></p>
-                <input type="hidden" name="request_id" id="request_id">
-
-                <div class="form-group">
-                    <label>Nama Panggilan</label>
-                    <input type="text" name="nama_panggilan" required placeholder="Contoh: Budi">
-                </div>
-                <div class="form-group">
-                    <label>Nama Lengkap</label>
-                    <input type="text" name="nama_lengkap" required placeholder="Sesuai KTP / identitas">
-                </div>
-                <div class="form-group">
-                    <label>Tanggal Lahir <span style="color:#888;font-weight:400;text-transform:none;">(opsional)</span></label>
-                    <input type="date" name="tanggal_lahir">
-                </div>
-                <div class="form-group">
-                    <label>Nomor HP (WhatsApp)</label>
-                    <input type="tel" name="nomor_hp" required placeholder="Contoh: 0812xxxxxxxx">
-                </div>
-                <div class="form-group">
-                    <label>Asal Paroki / Gereja</label>
-                    <input type="text" name="asal_paroki" required placeholder="Contoh: Santa Anna">
-                </div>
-
-                <button type="submit" class="submit-btn" id="submit-btn">Daftar Sekarang</button>
-                <div class="loading" id="reg-loading"><span class="loading-spinner"></span>Memproses pendaftaran, mohon tunggu...</div>
-                <div class="message" id="reg-message"></div>
-            </form>
-
-            <iframe name="reg-iframe" id="reg-iframe" style="display:none;"></iframe>
         </section>
+
+<style>
+
+/* ===== PERBAIKAN LAYOUT INFORMASI PD ===== */
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.about-image {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 15px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.13);
+}
+
+/* Kotak informasi acara */
+
+.pd-event-info {
+    background: #fbf5ed;
+    border: 1px solid #eadbc8;
+    border-radius: 12px;
+    padding: 22px;
+    color: #60482f;
+}
+
+.pd-event-info h3 {
+    font-size: 17px;
+    color: #75502e;
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5d3bb;
+}
+
+.pd-event-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 17px;
+    line-height: 1.5;
+}
+
+.pd-event-item > span {
+    font-size: 20px;
+    min-width: 25px;
+}
+
+.pd-event-item strong {
+    display: block;
+    font-size: 14px;
+    color: #34445f;
+}
+
+.pd-event-item small {
+    display: block;
+    font-size: 12px;
+    color: #777;
+    margin-top: 3px;
+}
+
+.pd-event-note {
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid #e5d3bb;
+    font-size: 13px;
+    line-height: 1.7;
+    font-style: italic;
+    color: #95652e;
+}
+
+/* Tampilan HP */
+
+@media (max-width: 768px) {
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .pd-event-info {
+        padding: 18px;
+    }
+}
+
+
+/* Highlight Kutipan Rohani */
+
+.about-text .pd-quote {
+    margin: 20px 0;
+    padding: 15px 18px;
+    background: #fbf5ed;
+    border-left: 4px solid #ae7b45;
+    border-radius: 5px;
+
+    color: #75502e;
+    font-size: 14px;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.75;
+
+    box-shadow: 0 2px 8px rgba(139, 90, 43, 0.06);
+}
+
+</style>
+
+     
+                <!-- About Section -->
+        <section>
+            <h2 class="section-title">✟ Komunitas kami ✟</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="./assets/cello.JPG" alt="PD Santa Anna Menteng"
+                         onerror="this.src='https://via.placeholder.com/400x500/8B5A2B/f4e4c1?text=PD+Santa+Anna+Menteng'">
+                </div>
+                <div class="about-text">
+                    <h2>PD Santa Anna Menteng</h2>
+                    <p>
+                        Persekutuan Doa Santa Anna Menteng adalah komunitas iman Katolik yang berdedikasi untuk
+                        membangun umat yang kokoh dalam iman, penuh kasih, dan melayani sesama.
+                    </p>
+                    <p>
+                        Kami percaya bahwa setiap orang memiliki panggilan unik untuk menjadi saksi Kristus
+                        di dunia. Melalui berbagai kegiatan rohani, persekutuan, dan pelayanan, kami bersama-sama
+                        bertumbuh dalam iman dan memperdalam hubungan dengan Tuhan.
+                    </p>
+                    <p>
+                        <strong>"Datang sebagai saudara, pulang dengan iman yang dikuatkan."</strong><br>
+                        Ini adalah visi kami untuk setiap pertemuan. Bergabunglah bersama kami dalam
+                        perjalanan iman yang penuh makna dan kebersamaan.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+<!-- YouTube Section -->
+<section>
+    <h2 class="section-title">✟ Pengajaran & Inspirasi ✟</h2>
+
+    <div class="youtube-intro">
+        Temukan berbagai materi pengajaran, sharing iman, dan inspirasi rohani<br>
+        dari pengalaman pertemuan-pertemuan kami
     </div>
 
+    <div class="video-grid">
+
+        <!-- Video 1 -->
+        <div class="video-card">
+            <div class="video-thumbnail">
+                <iframe src="https://youtube.com/embed/c7k7ut1JiQk"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+                <h3>Percaya Dia</h3>
+                <p>Bersama Merry Riana dan Rm. Susilo Wijoyo, Pr.</p>
+            </div>
+        </div>
+
+        <!-- Video 2 -->
+        <div class="video-card">
+            <div class="video-thumbnail">
+                <iframe src="https://youtube.com/embed/LX4byifwe1E"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+                <h3>🎊🎉 HUT PD St. Anna Menteng ke - 22 🎉🎊</h3>
+                <p>Perayaan Syukur</p>
+            </div>
+        </div>
+
+        <!-- Video 3 -->
+        <div class="video-card">
+            <div class="video-thumbnail">
+                <iframe src="https://www.youtube.com/embed/UXDexezr_Dw"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+                <h3>Misa Awal Tahun bersama Romo Koko</h3>
+                <p>Merayakan awal tahun dengan Misa bersama Romo Koko dalam semangat iman yang baru.</p>
+            </div>
+        </div>
+
+        <!-- Video 4 -->
+        <div class="video-card">
+            <div class="video-thumbnail">
+                <iframe src="https://www.youtube.com/embed/aTlizup6CpQ"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+                <h3>Rm. Eko Wahyu, OSC - "Beriman Bersama Maria"</h3>
+                <p>Pengajaran mendalam tentang iman bersama Bunda Maria oleh Rm. Eko Wahyu, OSC.</p>
+            </div>
+        </div>
+
+    </div>
+    <!-- Penutup Video Grid -->
+
+<!-- Tombol Kunjungi Channel YouTube -->
+<div class="youtube-cta">
+    <a href="https://www.youtube.com/@pd.stannamenteng7677"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="channel-link">
+        📽️ Kunjungi Channel YouTube Kami
+    </a>
+</div>
+    
+</section>
+<!-- End YouTube Section -->
+
+
+    </div>
+
+    <!-- Footer -->
     <footer class="footer">
-        <p><strong>© 2027 PD Santa Anna Menteng</strong></p>
-        <p style="font-style:italic;">"Datang sebagai saudara, pulang dengan iman yang dikuatkan."</p>
+        <div class="footer-cross">†</div>
+        <p><strong>© 2026 PD Santa Anna Menteng</strong></p>
+        <p style="font-style: italic;">"Tuhan memberkati orang yang setia"</p>
     </footer>
 
     <script>
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzAAcRO2GcWTNhwuEO5ENE0t_iE9SPTHbaqdVoAcvaVlZMwRM0R64wE1sXelfWnkyO9/exec';
-        const LAST_REG_KEY = 'pd_last_reg_2027_01';
-        const REG_PERIOD = '2027-01';
+        // Halaman ini adalah halaman penutupan permanen.
+        // Tidak ada formulir, polling status, maupun koneksi ke Google Form / Apps Script.
 
-        // Mobile menu
+        // =====================================================
+        // MOBILE MENU
+        // =====================================================
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mobileMenu = document.getElementById('mobileMenu');
         const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
         const mobileMenuClose = document.getElementById('mobileMenuClose');
-        function closeMenu() { mobileMenu.classList.remove('active'); mobileMenuOverlay.classList.remove('active'); }
-        mobileMenuBtn.addEventListener('click', () => { mobileMenu.classList.add('active'); mobileMenuOverlay.classList.add('active'); });
-        mobileMenuClose.addEventListener('click', closeMenu);
-        mobileMenuOverlay.addEventListener('click', closeMenu);
 
-        let lastFormValues = {};
-        let activeRequestId = '';
-        let pollTimer = null;
-        let finished = false;
-
-        function renderStatus(data) {
-            const notOpenEl = document.getElementById('state-not-open');
-            const closedEl = document.getElementById('state-closed');
-            const formEl = document.getElementById('registration-form');
-            notOpenEl.style.display = 'none';
-            closedEl.style.display = 'none';
-            formEl.style.display = 'none';
-
-            if (!data || !data.success) {
-                closedEl.style.display = 'block';
-                document.getElementById('closed-title').textContent = 'Gagal Memuat Status';
-                document.getElementById('closed-desc').textContent = 'Silakan muat ulang halaman beberapa saat lagi.';
-                return;
-            }
-
-            if (data.statusCode === 'NOT_OPEN_YET') {
-                document.getElementById('open-schedule-text').textContent =
-                    `Jadwal buka: ${data.openDate || '2027-01-18'} pukul ${data.openTime || '08:00'} WIB.`;
-                notOpenEl.style.display = 'block';
-                return;
-            }
-
-            if (data.isOpen) {
-                document.getElementById('quota-info').textContent =
-                    `Sisa kuota: ${data.remaining} dari ${data.maxQuota} peserta`;
-                formEl.style.display = 'grid';
-                return;
-            }
-
-            document.getElementById('closed-title').textContent =
-                data.statusCode === 'QUOTA_FULL' ? 'Kuota Pendaftaran Penuh' : 'Pendaftaran Ditutup';
-            document.getElementById('closed-desc').textContent =
-                data.statusCode === 'QUOTA_FULL'
-                    ? `Mohon maaf, kuota ${data.maxQuota} peserta sudah terpenuhi.`
-                    : 'Pendaftaran sedang ditutup oleh panitia.';
-            closedEl.style.display = 'block';
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            mobileMenuOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
         }
 
-        function fetchStatus() {
-            const cb = 'pdStatus_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-            window[cb] = (res) => { delete window[cb]; renderStatus(res); };
-            const s = document.createElement('script');
-            s.src = `${APPS_SCRIPT_URL}?action=getTotalRows&callback=${cb}&_=${Date.now()}`;
-            s.onerror = () => renderStatus(null);
-            document.body.appendChild(s);
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            mobileMenuOverlay.classList.remove('active');
+            document.body.style.overflow = '';
         }
 
-        function showLastRegistrationBanner() {
-            try {
-                const raw = localStorage.getItem(LAST_REG_KEY);
-                if (!raw) return;
-                const last = JSON.parse(raw);
-                const maxAgeMs = 24 * 60 * 60 * 1000;
-                if (!last || last.period !== REG_PERIOD || !last.nomor_registrasi || (Date.now() - (last.saved_at || 0)) > maxAgeMs) return;
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
+        if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMobileMenu);
+        if (mobileMenuOverlay) mobileMenuOverlay.addEventListener('click', closeMobileMenu);
 
-                const banner = document.getElementById('last-reg-banner');
-                const textEl = document.getElementById('last-reg-text');
-                textEl
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => setTimeout(closeMobileMenu, 300));
+        });
+    </script>
+</body>
+</html>
