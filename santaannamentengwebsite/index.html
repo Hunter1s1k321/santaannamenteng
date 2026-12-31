@@ -330,12 +330,25 @@
         .submit-btn:disabled { background: #bbb; cursor: not-allowed; }
 
         .loading { display: none; text-align: center; margin-top: 14px; color: #8B5A2B; font-weight: 600; }
-        .loading. { display: block; }
+        .loading.show { display: block; }
         .loading-spinner { display: inline-block; width: 18px; height: 18px; border: 3px solid rgba(139,90,43,0.25); border-top-color: #8B5A2B; border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; margin-right: 8px; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
         .message { display: none; margin-top: 16px; padding: 14px 18px; border-radius: 12px; text-align: center; font-weight: 600; }
         .message.error { display: block; background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        .form-check-link-wrap { text-align: center; margin-top: 12px; }
+        .form-check-link {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: #f8efe4;
+            border: 1px solid #dfc49f;
+            color: #654321;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
 
         .about-content { display: grid; grid-template-columns: 420px 1fr; gap: 40px; align-items: center; }
         .about-image img { width: 100%; display: block; border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); }
@@ -411,7 +424,7 @@
             <div id="state-not-open" class="status-card" style="display:none;">
                 <div class="status-badge">BELUM DIBUKA</div>
                 <h3>Pendaftaran Belum Dibuka</h3>
-                <p id="open-schedule-text">Jadwal buka: Senin, 18 Januari 2027 pukul 08:00 WIB.</p>
+                <p id="open-schedule-text">Jadwal buka: Senin, 18 Januari 2027 pukul 07:50 WIB.</p>
                 <p style="font-size:14px;color:#777;">Silakan kembali saat waktu pendaftaran telah tiba.</p>
             </div>
 
@@ -459,10 +472,12 @@
                 </div>
 
                 <button type="submit" class="submit-btn" id="submit-btn">Daftar Sekarang</button>
+                <div class="form-check-link-wrap">
+                    <a href="https://script.google.com/macros/s/AKfycbzAAcRO2GcWTNhwuEO5ENE0t_iE9SPTHbaqdVoAcvaVlZMwRM0R64wE1sXelfWnkyO9/exec?umat=1" target="_blank" rel="noopener noreferrer" class="form-check-link">🔎 Cek Status Pendaftaran</a>
+                </div>
                 <div class="loading" id="reg-loading"><span class="loading-spinner"></span>Memproses pendaftaran, mohon tunggu...</div>
                 <div class="message" id="reg-message"></div>
             </form>
-
             <iframe name="reg-iframe" id="reg-iframe" style="display:none;"></iframe>
         </section>
 
@@ -571,7 +586,7 @@
 
             if (data.statusCode === 'NOT_OPEN_YET') {
                 document.getElementById('open-schedule-text').textContent =
-                    `Jadwal buka: ${data.openDate || '2027-01-18'} pukul ${data.openTime || '08:00'} WIB.`;
+                    `Jadwal buka: ${data.openDate || '2027-01-18'} pukul ${data.openTime || '07:50'} WIB.`;
                 notOpenEl.style.display = 'block';
                 return;
             }
@@ -623,40 +638,43 @@
             document.body.appendChild(s);
         }
 
-function showLastRegistrationBanner() {
-    try {
-        const raw = localStorage.getItem(LAST_REG_KEY);
-        if (!raw) return;
-        const last = JSON.parse(raw);
-        const maxAgeMs = 24 * 60 * 60 * 1000;
-        if (!last || last.period !== REG_PERIOD || !last.nomor_registrasi || (Date.now() - (last.saved_at || 0)) > maxAgeMs) return;
+        function showLastRegistrationBanner() {
+            try {
+                const raw = localStorage.getItem(LAST_REG_KEY);
+                if (!raw) return;
+                const last = JSON.parse(raw);
+                const maxAgeMs = 24 * 60 * 60 * 1000;
+                if (!last || last.period !== REG_PERIOD || !last.nomor_registrasi || (Date.now() - (last.saved_at || 0)) > maxAgeMs) return;
 
-        const banner = document.getElementById('last-reg-banner');
-        document.getElementById('last-reg-text').textContent =
-            `Anda sudah terdaftar dengan Nomor ${last.nomor_registrasi} (${last.nama_lengkap || 'Peserta'}).`;
-        banner.style.display = 'block';
+                const banner = document.getElementById('last-reg-banner');
+                document.getElementById('last-reg-text').textContent =
+                    `Anda sudah terdaftar dengan Nomor ${last.nomor_registrasi} (${last.nama_lengkap || 'Peserta'}).`;
+                banner.style.display = 'block';
 
-        // Isi otomatis form dari data pendaftaran terakhir di perangkat ini
-        const form = document.getElementById('registration-form');
-        if (form) {
-            if (last.nama_panggilan) form.elements['nama_panggilan'].value = last.nama_panggilan;
-            if (last.nama_lengkap) form.elements['nama_lengkap'].value = last.nama_lengkap;
-            if (last.tanggal_lahir) form.elements['tanggal_lahir'].value = last.tanggal_lahir;
-            if (last.nomor_hp) form.elements['nomor_hp'].value = last.nomor_hp;
-            if (last.asal_paroki) form.elements['asal_paroki'].value = last.asal_paroki;
+                const form = document.getElementById('registration-form');
+                if (form) {
+                    if (last.nama_panggilan) form.elements['nama_panggilan'].value = last.nama_panggilan;
+                    if (last.nama_lengkap) form.elements['nama_lengkap'].value = last.nama_lengkap;
+                    if (last.tanggal_lahir) form.elements['tanggal_lahir'].value = last.tanggal_lahir;
+                    if (last.nomor_hp) form.elements['nomor_hp'].value = last.nomor_hp;
+                    if (last.asal_paroki) form.elements['asal_paroki'].value = last.asal_paroki;
+                }
+
+                sessionStorage.setItem('userData', JSON.stringify(last));
+                sessionStorage.setItem('nomor_registrasi', last.nomor_registrasi);
+
+                const clearBtn = document.getElementById('clear-last-reg-btn');
+                if (clearBtn && !clearBtn.dataset.bound) {
+                    clearBtn.dataset.bound = '1';
+                    clearBtn.addEventListener('click', () => {
+                        localStorage.removeItem(LAST_REG_KEY);
+                        banner.style.display = 'none';
+                        if (form) form.reset();
+                    });
+                }
+            } catch (e) {}
         }
 
-        sessionStorage.setItem('userData', JSON.stringify(last));
-        sessionStorage.setItem('nomor_registrasi', last.nomor_registrasi);
-
-        // Tombol reset: hapus banner + kosongkan form untuk orang lain
-        document.getElementById('clear-last-reg-btn').addEventListener('click', () => {
-            localStorage.removeItem(LAST_REG_KEY);
-            banner.style.display = 'none';
-            if (form) form.reset();
-        });
-    } catch (e) {}
-}
         function goToSuccess(payload) {
             if (finished) return;
             finished = true;
@@ -751,13 +769,3 @@ function showLastRegistrationBanner() {
     </script>
 </body>
 </html>
-
-
-<div style="text-align:center;margin-top:12px;">
-    <a href="https://script.google.com/macros/s/AKfycbzAAcRO2GcWTNhwuEO5ENE0t_iE9SPTHbaqdVoAcvaVlZMwRM0R64wE1sXelfWnkyO9/exec?umat=1"
-       target="_blank"
-       rel="noopener noreferrer"
-       style="display:inline-block;padding:10px 18px;border-radius:999px;background:#f8efe4;border:1px solid #dfc49f;color:#654321;text-decoration:none;font-size:14px;font-weight:700;">
-        🔎 Cek Status Pendaftaran
-    </a>
-</div>
