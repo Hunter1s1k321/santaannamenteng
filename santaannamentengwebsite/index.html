@@ -387,26 +387,14 @@
         .invite-details{max-width:780px;margin:24px auto 0;padding:22px 24px;text-align:left;border-radius:16px;background:#fffaf3;border:1px solid #e5d1ad;color:#4d4032;line-height:1.85}
         .invite-details p{margin:7px 0}
         .invite-note{margin:18px auto 0;max-width:780px;padding:16px 18px;border-left:4px solid #a97835;background:#fbf4e9;color:#654321;text-align:left;line-height:1.75;border-radius:8px}
-        .christmas-card{position:relative;max-width:980px;min-height:430px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 14px 38px rgba(40,20,10,.22);background:#1c263d}
-        .christmas-card img{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:430px;object-fit:cover;object-position:center}
-        .christmas-card:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,25,49,.03) 0%,rgba(13,25,49,.12) 38%,rgba(13,25,49,.78) 100%);pointer-events:none}
-        .christmas-copy{position:relative;z-index:1;min-height:430px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:center;padding:clamp(22px,5vw,58px);color:#fff}
-        .christmas-copy-inner{width:min(55%,540px);text-shadow:0 2px 10px rgba(10,12,25,.45)}
-        .christmas-copy .eyebrow{font-size:12px;letter-spacing:2px;font-weight:900;color:#ffe4b0;margin-bottom:10px}
-        .christmas-copy h3{font-family:Georgia,serif;font-size:clamp(25px,4vw,43px);line-height:1.15;margin-bottom:12px}
-        .christmas-copy p{font-size:clamp(13px,1.55vw,17px);line-height:1.75;margin:8px 0}
-        .christmas-copy .signature{font-family:Georgia,serif;font-weight:700;color:#ffe4b0;margin-top:14px}
+        /* Kartu ucapan: gunakan gambar utuh tanpa teks HTML bertumpuk di atas desain gambar */
+        .christmas-card{max-width:980px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 14px 38px rgba(40,20,10,.22);background:#fff}
+        .christmas-card img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center}
         .about-text p{line-height:1.85}
         @media(max-width:640px){
           .welcome-strip{padding:16px}
           .invite-intro{font-size:14px}
           .invite-details{padding:17px}
-          .christmas-card{min-height:540px}
-          .christmas-card img{min-height:540px;object-position:center}
-          .christmas-card:after{background:linear-gradient(0deg,rgba(13,25,49,.94) 0%,rgba(13,25,49,.76) 48%,rgba(13,25,49,.08) 100%)}
-          .christmas-copy{min-height:540px;justify-content:flex-end;align-items:center;padding:24px 18px 30px}
-          .christmas-copy-inner{width:100%;max-width:500px}
-          .christmas-copy h3{font-size:27px}
         }
     </style>
 </head>
@@ -552,25 +540,7 @@
         <section id="salam-natal-tahun-baru">
             <h2 class="section-title">✟ Selamat Natal & Tahun Baru ✟</h2>
             <div class="christmas-card">
-                <img src="./assets/natal-tahun-baru-2027.png" alt="Ilustrasi kelahiran Yesus dengan suasana Natal yang hangat" loading="lazy">
-                <div class="christmas-copy">
-                    <div class="christmas-copy-inner">
-                        <div class="eyebrow">DAMAI KRISTUS MENYERTAI KITA</div>
-                        <h3>Selamat Natal<br>dan Tahun Baru 2027</h3>
-                        <p>
-                            Semoga kelahiran Kristus membawa damai ke dalam hati,
-                            kehangatan dalam keluarga, kekuatan dalam setiap pergumulan,
-                            dan harapan baru dalam setiap langkah kehidupan.
-                        </p>
-                        <p>
-                            Terima kasih telah menjadi bagian dari keluarga besar
-                            PD Santa Anna Menteng. Mari melangkah ke tahun yang baru
-                            dengan iman yang teguh, hati yang penuh syukur, dan kasih
-                            yang semakin nyata dalam tindakan.
-                        </p>
-                        <p class="signature">Tuhan memberkati kita semua. ❤️</p>
-                    </div>
-                </div>
+                <img src="./assets/natal-tahun-baru-2027.png" alt="Ucapan Selamat Natal dan Tahun Baru 2027 untuk keluarga besar PD Santa Anna Menteng" loading="lazy">
             </div>
         </section>
 
