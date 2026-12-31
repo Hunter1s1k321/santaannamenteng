@@ -585,12 +585,12 @@
             }
 
             if (data.statusCode === 'NOT_OPEN_YET') {
+                const tgl = data.openDate || '2027-01-18';
                 document.getElementById('open-schedule-text').textContent =
-                    `Jadwal buka: ${data.openDate || '2027-01-18'} pukul ${data.openTime || '07:50'} WIB.`;
+                `Jadwal buka: ${tgl} pukul 08:00 WIB.`;
                 notOpenEl.style.display = 'block';
                 return;
             }
-
             if (data.isOpen) {
                 document.getElementById('quota-info').textContent =
                     `Sisa kuota: ${data.remaining} dari ${data.maxQuota} peserta`;
