@@ -264,6 +264,13 @@
             font-weight: 700;
         }
 
+        #closed-desc {
+            white-space: pre-line;
+            text-align: left;
+            max-width: 640px;
+            margin: 0 auto 18px;
+        }
+
         .last-reg-banner {
             display: none;
             max-width: 700px;
@@ -655,10 +662,11 @@
             if (data.statusCode === 'NOT_OPEN_YET') {
                 const tgl = data.openDate || '2027-01-18';
                 document.getElementById('open-schedule-text').textContent =
-                `Jadwal buka: ${tgl} pukul 08:00 WIB.`;
+                    `Jadwal buka: ${tgl} pukul 08:00 WIB.`;
                 notOpenEl.style.display = 'block';
                 return;
             }
+
             if (data.isOpen) {
                 document.getElementById('quota-info').textContent =
                     `Sisa kuota: ${data.remaining} dari ${data.maxQuota} peserta`;
@@ -666,12 +674,24 @@
                 return;
             }
 
-            document.getElementById('closed-title').textContent =
-                data.statusCode === 'QUOTA_FULL' ? 'Kuota Pendaftaran Penuh' : 'Pendaftaran Ditutup';
-            document.getElementById('closed-desc').textContent =
-                data.statusCode === 'QUOTA_FULL'
-                    ? `Mohon maaf, kuota ${data.maxQuota} peserta sudah terpenuhi.`
-                    : 'Pendaftaran sedang ditutup oleh panitia.';
+            if (data.statusCode === 'QUOTA_FULL') {
+                document.getElementById('closed-title').textContent =
+                    `Kuota ${data.maxQuota} Umat Sudah Penuh`;
+                document.getElementById('closed-desc').textContent =
+`🙏 SHALOM, SALAM DAMAI DAN SUKACITA
+Terima kasih atas antusiasme dan kerinduan Bapak/Ibu serta Saudara/i untuk kembali bersekutu bersama keluarga besar PD Santa Anna Menteng.
+Mohon maaf, pendaftaran untuk pertemuan bulan ini telah kami tutup karena kapasitas tempat yang tersedia sudah terpenuhi.
+Bagi saudara-saudari yang belum berhasil mendapatkan nomor registrasi, kami mohon pengertiannya untuk tidak memaksakan diri hadir pada pertemuan kali ini. Hal ini semata-mata demi kenyamanan, ketertiban, dan kelancaran acara bersama.
+Kami percaya, setiap perjumpaan memiliki waktunya sendiri. Jangan berkecil hati, karena masih ada kesempatan untuk kembali berkumpul, berdoa, memuji Tuhan, dan saling menguatkan pada pertemuan berikutnya.
+Mari tetap menjadi bagian dari keluarga besar PD Santa Anna Menteng.
+Kami menantikan kehadiran Bapak/Ibu dan Saudara/i pada pertemuan bulan depan.
+Sampai jumpa dalam suasana penuh sukacita, iman, dan kasih Tuhan.
+Tuhan memberkati kita semua. ❤️🙏`;
+            } else {
+                document.getElementById('closed-title').textContent = 'Pendaftaran Ditutup';
+                document.getElementById('closed-desc').textContent =
+                    'Pendaftaran sedang ditutup oleh panitia. Silakan cek status pendaftaran melalui tautan di bawah.';
+            }
             closedEl.style.display = 'block';
         }
 
