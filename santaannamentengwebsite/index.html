@@ -375,6 +375,36 @@
             .mobile-menu-btn { display: flex; }
             section { padding: 32px 20px; }
         }
+
+        /* Informasi undangan Januari 2027 dan salam Natal-Tahun Baru */
+        .welcome-strip{max-width:900px;margin:0 auto 28px;padding:18px 22px;border-radius:16px;background:linear-gradient(135deg,#fff8ec,#f5e7d2);border:1px solid #dfc49f;color:#654321;text-align:center;line-height:1.75}
+        .welcome-strip strong{display:block;font-family:Georgia,serif;font-size:clamp(19px,2.4vw,25px);margin-bottom:5px}
+        .opening-date{display:inline-block;margin-top:9px;padding:9px 16px;border-radius:999px;background:#76512f;color:#fff;font-weight:800;font-size:14px}
+        .invite-card{max-width:980px;margin:0 auto;text-align:center}
+        .invite-intro{max-width:800px;margin:0 auto 22px;color:#555;line-height:1.85;font-size:16px}
+        .flyer-frame{display:block;max-width:900px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 12px 32px rgba(70,40,10,.18);border:1px solid #e4d1b3}
+        .flyer-frame img{display:block;width:100%;height:auto}
+        .invite-details{max-width:780px;margin:24px auto 0;padding:22px 24px;text-align:left;border-radius:16px;background:#fffaf3;border:1px solid #e5d1ad;color:#4d4032;line-height:1.85}
+        .invite-details p{margin:7px 0}
+        .invite-note{margin:18px auto 0;max-width:780px;padding:16px 18px;border-left:4px solid #a97835;background:#fbf4e9;color:#654321;text-align:left;line-height:1.75;border-radius:8px}
+        .christmas-card{position:relative;max-width:980px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 14px 38px rgba(40,20,10,.22);background:#1c263d}
+        .christmas-card img{display:block;width:100%;height:auto;min-height:300px;object-fit:cover}
+        .christmas-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:center;padding:clamp(18px,5vw,58px);color:#fff}
+        .christmas-copy-inner{width:min(56%,560px);text-shadow:0 2px 10px rgba(20,12,8,.45)}
+        .christmas-copy .eyebrow{font-size:12px;letter-spacing:2px;font-weight:900;color:#ffe4b0;margin-bottom:10px}
+        .christmas-copy h3{font-family:Georgia,serif;font-size:clamp(24px,4vw,43px);line-height:1.15;margin-bottom:12px}
+        .christmas-copy p{font-size:clamp(13px,1.6vw,17px);line-height:1.75;margin:8px 0}
+        .christmas-copy .signature{font-family:Georgia,serif;font-weight:700;color:#ffe4b0;margin-top:14px}
+        .about-text p{line-height:1.85}
+        @media(max-width:640px){
+          .welcome-strip{padding:16px}
+          .invite-intro{font-size:14px}
+          .invite-details{padding:17px}
+          .christmas-card img{min-height:360px;object-position:38% center}
+          .christmas-copy{justify-content:flex-end;align-items:center;padding:18px 16px 38px;background:linear-gradient(0deg,rgba(20,20,35,.82),rgba(20,20,35,.08) 80%)}
+          .christmas-copy-inner{width:100%}
+          .christmas-copy h3{font-size:26px}
+        }
     </style>
 </head>
 <body>
@@ -412,6 +442,12 @@
     <div class="main-container">
         <section id="informasi-registrasi">
             <h2 class="section-title">✟ Registrasi PD Santa Anna Menteng ✟</h2>
+            <div class="welcome-strip">
+                <strong>Awali Tahun dengan Iman, Doa, dan Persaudaraan</strong>
+                Mari memulai perjalanan tahun yang baru dengan hati yang terbuka bagi Tuhan.
+                Pendaftaran online untuk Misa Awal Tahun akan dibuka:
+                <div class="opening-date">Minggu, 18 Januari 2027 · Pukul 08.00 WIB</div>
+            </div>
 
             <!-- Status awal tampil agar tidak pernah kotak putih kosong -->
             <div id="state-loading" class="status-card">
@@ -481,6 +517,60 @@
             <iframe name="reg-iframe" id="reg-iframe" style="display:none;"></iframe>
         </section>
 
+        <section id="undangan-misa-awal-tahun">
+            <h2 class="section-title">✟ Undangan Misa Awal Tahun 2027 ✟</h2>
+            <div class="invite-card">
+                <p class="invite-intro">
+                    Tahun yang baru adalah kesempatan untuk kembali mendekat kepada Tuhan,
+                    mensyukuri perjalanan yang telah kita lalui, dan menyerahkan setiap harapan
+                    serta langkah ke depan ke dalam penyelenggaraan kasih-Nya.
+                    Dengan penuh sukacita, Persekutuan Doa Santa Anna Menteng mengundang
+                    Bapak/Ibu, Saudara/i, kaum muda, keluarga, dan seluruh sahabat dalam iman
+                    untuk mengawali tahun bersama dalam perayaan Ekaristi.
+                </p>
+                <a class="flyer-frame" href="./assets/flier-misa-awal-tahun-2027.png" target="_blank" rel="noopener noreferrer" aria-label="Buka flier Misa Awal Tahun 2027 ukuran penuh">
+                    <img src="./assets/flier-misa-awal-tahun-2027.png" alt="Undangan Misa Awal Tahun 2027 bersama Rm. Reynaldo Antoni Haryanto, Pr., Kamis 21 Januari 2027 pukul 10.30 WIB di Gereja St. Ignatius Loyola, Menteng" loading="lazy">
+                </a>
+                <div class="invite-details">
+                    <p><strong>✝ Misa Awal Tahun bersama Rm. Reynaldo Antoni Haryanto, Pr.</strong></p>
+                    <p>📅 <strong>Kamis, 21 Januari 2027</strong></p>
+                    <p>🕥 <strong>Pukul 10.30 WIB</strong></p>
+                    <p>📍 <strong>Gereja St. Ignatius Loyola, Menteng</strong></p>
+                </div>
+                <p class="invite-note">
+                    <strong>Mohon perhatian:</strong> Demi kenyamanan bersama dan pengaturan tempat,
+                    kehadiran mengikuti ketentuan registrasi online. Pendaftaran dibuka pada
+                    <strong>18 Januari 2027 pukul 08.00 WIB</strong> melalui bagian registrasi di atas.
+                    Mohon pastikan telah memperoleh nomor registrasi sebelum hadir.
+                </p>
+            </div>
+        </section>
+
+        <section id="salam-natal-tahun-baru">
+            <h2 class="section-title">✟ Selamat Natal & Tahun Baru ✟</h2>
+            <div class="christmas-card">
+                <img src="./assets/salam-natal-tahun-baru-2027.png" alt="Ilustrasi kelahiran Yesus dengan suasana Natal yang hangat" loading="lazy">
+                <div class="christmas-copy">
+                    <div class="christmas-copy-inner">
+                        <div class="eyebrow">DAMAI KRISTUS MENYERTAI KITA</div>
+                        <h3>Selamat Natal<br>dan Tahun Baru 2027</h3>
+                        <p>
+                            Semoga kelahiran Kristus membawa damai ke dalam hati,
+                            kehangatan dalam keluarga, kekuatan dalam setiap pergumulan,
+                            dan harapan baru dalam setiap langkah kehidupan.
+                        </p>
+                        <p>
+                            Terima kasih telah menjadi bagian dari keluarga besar
+                            PD Santa Anna Menteng. Mari melangkah ke tahun yang baru
+                            dengan iman yang teguh, hati yang penuh syukur, dan kasih
+                            yang semakin nyata dalam tindakan.
+                        </p>
+                        <p class="signature">Tuhan memberkati kita semua. ❤️</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section>
             <h2 class="section-title">✟ Komunitas kami ✟</h2>
             <div class="about-content">
@@ -489,8 +579,13 @@
                 </div>
                 <div class="about-text">
                     <h2>PD Santa Anna Menteng</h2>
-                    <p>Persekutuan Doa Santa Anna Menteng adalah komunitas iman Katolik yang berdedikasi untuk membangun umat yang kokoh dalam iman, penuh kasih, dan melayani sesama.</p>
-                    <p><strong>"Datang sebagai saudara, pulang dengan iman yang dikuatkan."</strong></p>
+                    <p>Persekutuan Doa Santa Anna Menteng adalah keluarga iman Katolik yang dipersatukan oleh kasih Tuhan. Kami percaya bahwa setiap orang memiliki perjalanan hidup, pengalaman, pergumulan, dan cerita yang berbeda. Namun, di dalam Tuhan, kita dipanggil untuk berjalan bersama, saling menguatkan, dan bertumbuh dalam iman.</p>
+                    <p>Kami percaya bahwa setiap pribadi memiliki <strong>panggilan yang khusus dan unik</strong>. Tidak ada seorang pun yang hadir tanpa arti. Setiap orang memiliki talenta, kesempatan, dan peran yang berharga dalam rencana Tuhan. Ada yang dipanggil untuk melayani, ada yang menguatkan melalui doa, ada yang menjadi penghiburan bagi sesama, dan ada pula yang menghadirkan kasih Tuhan melalui hal-hal sederhana dalam kehidupan sehari-hari.</p>
+                    <p>Di tengah kesibukan, perbedaan usia, latar belakang, serta berbagai persoalan kehidupan, kami ingin menjadi tempat di mana setiap orang merasa diterima, dihargai, dan menjadi bagian dari sebuah keluarga. Tempat untuk menemukan kekuatan ketika lelah, harapan ketika menghadapi kesulitan, sukacita dalam kebersamaan, serta penghiburan ketika hati sedang terluka.</p>
+                    <p>Melalui doa, pujian, firman Tuhan, persaudaraan, dan pelayanan, kita belajar semakin mengenal kasih-Nya. Kita tidak dituntut menjadi sempurna untuk datang kepada Tuhan. Kita datang apa adanya, dengan segala kelebihan dan kekurangan, karena Tuhan selalu membuka tangan-Nya bagi setiap orang yang ingin mendekat kepada-Nya.</p>
+                    <p>Mari bertumbuh bersama, saling menguatkan, dan menjadi berkat bagi sesama. Karena kita bukan sekadar berkumpul dalam sebuah persekutuan, melainkan dipanggil untuk menjadi keluarga di dalam Kristus.</p>
+                    <p><strong>"Datang sebagai saudara, diterima dalam kasih, bertumbuh dalam iman, dan pulang membawa harapan serta berkat Tuhan."</strong></p>
+                    <p><strong>Setiap kita berharga, setiap kita memiliki panggilan, dan setiap kita mempunyai tempat dalam rencana kasih-Nya.</strong></p>
                 </div>
             </div>
         </section>
