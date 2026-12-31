@@ -330,7 +330,7 @@
         .submit-btn:disabled { background: #bbb; cursor: not-allowed; }
 
         .loading { display: none; text-align: center; margin-top: 14px; color: #8B5A2B; font-weight: 600; }
-        .loading.show { display: block; }
+        .loading. { display: block; }
         .loading-spinner { display: inline-block; width: 18px; height: 18px; border: 3px solid rgba(139,90,43,0.25); border-top-color: #8B5A2B; border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; margin-right: 8px; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -623,29 +623,40 @@
             document.body.appendChild(s);
         }
 
-        function showLastRegistrationBanner() {
-            try {
-                const raw = localStorage.getItem(LAST_REG_KEY);
-                if (!raw) return;
-                const last = JSON.parse(raw);
-                const maxAgeMs = 24 * 60 * 60 * 1000;
-                if (!last || last.period !== REG_PERIOD || !last.nomor_registrasi || (Date.now() - (last.saved_at || 0)) > maxAgeMs) return;
+function showLastRegistrationBanner() {
+    try {
+        const raw = localStorage.getItem(LAST_REG_KEY);
+        if (!raw) return;
+        const last = JSON.parse(raw);
+        const maxAgeMs = 24 * 60 * 60 * 1000;
+        if (!last || last.period !== REG_PERIOD || !last.nomor_registrasi || (Date.now() - (last.saved_at || 0)) > maxAgeMs) return;
 
-                const banner = document.getElementById('last-reg-banner');
-                document.getElementById('last-reg-text').textContent =
-                    `Anda sudah terdaftar dengan Nomor ${last.nomor_registrasi} (${last.nama_lengkap || 'Peserta'}).`;
-                banner.style.display = 'block';
+        const banner = document.getElementById('last-reg-banner');
+        document.getElementById('last-reg-text').textContent =
+            `Anda sudah terdaftar dengan Nomor ${last.nomor_registrasi} (${last.nama_lengkap || 'Peserta'}).`;
+        banner.style.display = 'block';
 
-                sessionStorage.setItem('userData', JSON.stringify(last));
-                sessionStorage.setItem('nomor_registrasi', last.nomor_registrasi);
-
-                document.getElementById('clear-last-reg-btn').addEventListener('click', () => {
-                    localStorage.removeItem(LAST_REG_KEY);
-                    banner.style.display = 'none';
-                });
-            } catch (e) {}
+        // Isi otomatis form dari data pendaftaran terakhir di perangkat ini
+        const form = document.getElementById('registration-form');
+        if (form) {
+            if (last.nama_panggilan) form.elements['nama_panggilan'].value = last.nama_panggilan;
+            if (last.nama_lengkap) form.elements['nama_lengkap'].value = last.nama_lengkap;
+            if (last.tanggal_lahir) form.elements['tanggal_lahir'].value = last.tanggal_lahir;
+            if (last.nomor_hp) form.elements['nomor_hp'].value = last.nomor_hp;
+            if (last.asal_paroki) form.elements['asal_paroki'].value = last.asal_paroki;
         }
 
+        sessionStorage.setItem('userData', JSON.stringify(last));
+        sessionStorage.setItem('nomor_registrasi', last.nomor_registrasi);
+
+        // Tombol reset: hapus banner + kosongkan form untuk orang lain
+        document.getElementById('clear-last-reg-btn').addEventListener('click', () => {
+            localStorage.removeItem(LAST_REG_KEY);
+            banner.style.display = 'none';
+            if (form) form.reset();
+        });
+    } catch (e) {}
+}
         function goToSuccess(payload) {
             if (finished) return;
             finished = true;
